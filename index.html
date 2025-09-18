@@ -1,0 +1,3255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stick2Earn - Rideshare & Taxi Billboard Advertising Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        :root {
+            --primary-navy: #0F2B46;
+            --secondary-coral: #FF6B35;
+            --accent-gold: #FFD166;
+            --neutral-dark: #2E4052;
+            --neutral-light: #F8F9FA;
+            --white: #FFFFFF;
+        }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            overflow-x: hidden;
+            color: var(--neutral-dark);
+            background-color: var(--neutral-light);
+        }
+        
+        /* PROFESSIONAL LOADING ANIMATION */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-navy) 0%, var(--neutral-dark) 100%);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: loadingFade 2s ease-in-out;
+        }
+        
+        @keyframes loadingFade {
+            0% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+        
+        .loading-logo {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--white);
+            text-shadow: 0 0 30px rgba(255, 209, 102, 0.6);
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+        
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-15px) scale(1.05); }
+        }
+        
+        /* SCROLL PROGRESS INDICATOR */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary-coral), var(--accent-gold));
+            z-index: 1000;
+            transition: width 0.3s ease;
+        }
+        
+        .loading-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #3b82f6;
+            border-radius: 50%;
+            animation: particleFloat 4s linear infinite;
+        }
+        
+        @keyframes particleFloat {
+            0% { transform: translateY(100vh) translateX(0px); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) translateX(100px); opacity: 0; }
+        }
+        
+        /* INSANE 3D HERO SECTION */
+        .hero-3d {
+            perspective: 1000px;
+            transform-style: preserve-3d;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, var(--primary-navy) 0%, var(--secondary-teal) 50%, var(--neutral-dark) 100%);
+            position: relative;
+        }
+        
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 107, 53, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 209, 102, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(15, 43, 70, 0.3) 0%, transparent 50%);
+            animation: bgShift 12s ease-in-out infinite;
+        }
+        
+        @keyframes bgShift {
+            0%, 100% { transform: translateX(0px) translateY(0px); }
+            25% { transform: translateX(20px) translateY(-10px); }
+            50% { transform: translateX(-10px) translateY(20px); }
+            75% { transform: translateX(15px) translateY(10px); }
+        }
+        
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .floating-shape {
+            position: absolute;
+            background: linear-gradient(45deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+            border-radius: 50%;
+            animation: floatShape 6s ease-in-out infinite;
+        }
+        
+        .floating-shape:nth-child(1) {
+            width: 100px;
+            height: 100px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .floating-shape:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+        
+        .floating-shape:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+        
+        @keyframes floatShape {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-30px) rotate(120deg); }
+            66% { transform: translateY(20px) rotate(240deg); }
+        }
+        
+        /* MIND-BLOWING 3D CAR */
+        .car-3d-container {
+            perspective: 1200px;
+            transform-style: preserve-3d;
+            animation: carContainerRotate 20s linear infinite;
+        }
+        
+        @keyframes carContainerRotate {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+        
+        .mega-car {
+            width: 300px;
+            height: 150px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: carHover 4s ease-in-out infinite;
+        }
+        
+        @keyframes carHover {
+            0%, 100% { transform: translateY(0px) rotateX(5deg); }
+            50% { transform: translateY(-30px) rotateX(-5deg); }
+        }
+        
+        .car-body {
+            width: 100%;
+            height: 90px;
+            background: linear-gradient(145deg, #1f2937, #374151, #4b5563);
+            border-radius: 20px 20px 10px 10px;
+            position: relative;
+            box-shadow: 
+                0 20px 60px rgba(0,0,0,0.4),
+                inset 0 2px 10px rgba(255,255,255,0.1);
+            transform: translateZ(20px);
+        }
+        
+        .car-cabin {
+            width: 60%;
+            height: 50px;
+            background: linear-gradient(145deg, #374151, #4b5563, #6b7280);
+            border-radius: 15px 15px 8px 8px;
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%) translateZ(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .car-windshield {
+            width: 90%;
+            height: 35px;
+            background: linear-gradient(135deg, 
+                rgba(147,197,253,0.9) 0%, 
+                rgba(59,130,246,0.7) 50%, 
+                rgba(37,99,235,0.8) 100%);
+            border-radius: 10px 10px 5px 5px;
+            position: absolute;
+            top: 5px;
+            left: 50%;
+            transform: translateX(-50%) translateZ(5px);
+            backdrop-filter: blur(3px);
+            box-shadow: inset 0 2px 10px rgba(255,255,255,0.3);
+        }
+        
+        .mega-wheel {
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, #111827 30%, #374151 60%, #4b5563 90%, #6b7280 100%);
+            border-radius: 50%;
+            position: absolute;
+            bottom: -25px;
+            border: 4px solid #9ca3af;
+            box-shadow: 
+                0 10px 25px rgba(0,0,0,0.4),
+                inset 0 2px 10px rgba(255,255,255,0.2);
+            animation: wheelSpin 2s linear infinite;
+        }
+        
+        @keyframes wheelSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .mega-wheel:before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(45deg, #9ca3af, #d1d5db);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);
+        }
+        
+        .mega-wheel.front { left: 40px; }
+        .mega-wheel.rear { right: 40px; }
+        
+        /* CRAZY TEXT ANIMATIONS */
+        .text-3d {
+            transform-style: preserve-3d;
+            animation: textFloat 6s ease-in-out infinite;
+        }
+        
+        @keyframes textFloat {
+            0%, 100% { transform: translateZ(0px) rotateX(0deg); }
+            50% { transform: translateZ(20px) rotateX(5deg); }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(45deg, var(--secondary-coral), var(--accent-gold), var(--primary-navy));
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease-in-out infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        /* INSANE CARD ANIMATIONS */
+        .card-3d {
+            transform-style: preserve-3d;
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+        
+        .card-3d:hover {
+            transform: translateY(-20px) rotateX(10deg) rotateY(5deg) scale(1.05);
+            box-shadow: 
+                0 30px 80px rgba(0,0,0,0.2),
+                0 0 50px rgba(59, 130, 246, 0.3);
+        }
+        
+        .card-3d::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            border-radius: inherit;
+        }
+        
+        .card-3d:hover::before {
+            opacity: 1;
+        }
+        
+        /* MIND-BLOWING BUTTONS */
+        .btn-3d {
+            background: linear-gradient(45deg, var(--secondary-coral), #ff8c5a);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-3d:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 
+                0 12px 25px rgba(255, 107, 53, 0.3),
+                0 0 20px rgba(255, 209, 102, 0.2);
+            background: linear-gradient(45deg, #ff5722, var(--secondary-coral));
+        }
+        
+        .btn-3d::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .btn-3d:hover::before {
+            left: 100%;
+        }
+        
+        /* CRAZY PAGE TRANSITIONS */
+        .page {
+            display: none;
+            opacity: 0;
+            transform: translateY(50px) rotateX(10deg);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .page.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0) rotateX(0deg);
+        }
+        
+        /* INTERACTIVE ROI CALCULATOR */
+        .roi-calculator {
+            background: linear-gradient(135deg, var(--primary-navy), var(--secondary-teal));
+            border-radius: 20px;
+            padding: 40px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .roi-calculator::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 70%, rgba(255, 107, 53, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .calculator-input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 15px;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .calculator-input:focus {
+            border-color: var(--accent-coral);
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.3);
+            transform: scale(1.02);
+        }
+        
+        .roi-result {
+            background: linear-gradient(45deg, var(--accent-coral), var(--highlight-gold));
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transform: scale(0.9);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .roi-result.visible {
+            transform: scale(1);
+            opacity: 1;
+        }
+        
+        .roi-number {
+            font-size: 4rem;
+            font-weight: 900;
+            color: white;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            animation: numberPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes numberPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        /* PARALLAX SCROLLING EFFECTS */
+        .parallax-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .parallax-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            will-change: transform;
+        }
+        
+        .parallax-bg {
+            transform: translateZ(-1px) scale(2);
+        }
+        
+        .parallax-mid {
+            transform: translateZ(-0.5px) scale(1.5);
+        }
+        
+        .parallax-front {
+            transform: translateZ(0);
+        }
+        
+        /* INSANE SCROLL ANIMATIONS */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(100px) rotateX(20deg);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0) rotateX(0deg);
+        }
+        
+        /* PROFESSIONAL STATS COUNTER */
+        .stat-3d {
+            transform-style: preserve-3d;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-3d:hover {
+            transform: translateY(-5px);
+        }
+        
+        .counter {
+            font-weight: 900;
+            color: var(--secondary-coral);
+        }
+        
+        /* STAGGERED ANIMATIONS */
+        .stagger-item {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .stagger-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .stagger-item:nth-child(1) { transition-delay: 0.1s; }
+        .stagger-item:nth-child(2) { transition-delay: 0.2s; }
+        .stagger-item:nth-child(3) { transition-delay: 0.3s; }
+        .stagger-item:nth-child(4) { transition-delay: 0.4s; }
+        .stagger-item:nth-child(5) { transition-delay: 0.5s; }
+        .stagger-item:nth-child(6) { transition-delay: 0.6s; }
+        
+        /* PROFESSIONAL NAVIGATION */
+        .nav-3d {
+            backdrop-filter: blur(20px);
+            background: rgba(248, 249, 250, 0.95);
+            border-bottom: 1px solid rgba(46, 64, 82, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-3d.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 2px 20px rgba(46, 64, 82, 0.1);
+        }
+        
+        .nav-link-3d {
+            position: relative;
+            transition: all 0.3s ease;
+            color: var(--neutral-dark);
+        }
+        
+        .nav-link-3d:hover {
+            color: var(--secondary-coral);
+            transform: translateY(-1px);
+        }
+        
+        .nav-link-3d::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(45deg, var(--secondary-coral), var(--accent-gold));
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link-3d:hover::after,
+        .nav-link-3d.active::after {
+            width: 100%;
+        }
+        
+        /* INTERACTIVE ELEMENTS */
+        .interactive-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+        
+        .interactive-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(46, 64, 82, 0.15);
+        }
+        
+        /* MICRO-INTERACTIONS */
+        .micro-bounce {
+            animation: microBounce 2s ease-in-out infinite;
+        }
+        
+        @keyframes microBounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-5px); }
+            60% { transform: translateY(-3px); }
+        }
+        
+        /* CUSTOM CURSOR */
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: var(--secondary-coral);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.2s ease;
+        }
+        
+        .custom-cursor.hover {
+            transform: scale(1.5);
+            background: var(--accent-gold);
+        }
+        
+        /* TESTIMONIAL 3D CARDS */
+        .testimonial-3d {
+            transform-style: preserve-3d;
+            transition: all 0.5s ease;
+        }
+        
+        .testimonial-3d:hover {
+            transform: translateY(-10px) rotateY(5deg);
+        }
+        
+        /* FORM 3D EFFECTS */
+        .form-3d {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .input-3d {
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+        
+        .input-3d:focus {
+            transform: translateZ(10px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+        }
+        
+        /* ANIMATED DATA VISUALIZATIONS */
+        .data-viz-container {
+            position: relative;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-coral), var(--highlight-gold));
+            border-radius: 6px;
+            width: 0%;
+            transition: width 2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+        
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: progressShimmer 2s ease-in-out infinite;
+        }
+        
+        @keyframes progressShimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .chart-bar {
+            background: linear-gradient(180deg, var(--accent-coral), var(--secondary-teal));
+            border-radius: 8px 8px 0 0;
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chart-bar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--highlight-gold);
+            animation: barGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes barGlow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .metric-number {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--accent-coral), var(--highlight-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: metricPulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes metricPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        /* COVERAGE HEAT MAP */
+        .heat-map {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary-navy), var(--secondary-teal));
+        }
+        
+        .heat-point {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, var(--accent-coral), transparent);
+            border-radius: 50%;
+            animation: heatPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes heatPulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.5); opacity: 1; }
+        }
+        
+        /* MOBILE RESPONSIVENESS */
+        @media (max-width: 768px) {
+            .mega-car { width: 200px; height: 100px; }
+            .car-body { height: 60px; }
+            .car-cabin { height: 35px; top: -25px; }
+            .mega-wheel { width: 35px; height: 35px; bottom: -17px; }
+            .loading-logo { font-size: 2.5rem; }
+            .roi-number { font-size: 2.5rem; }
+            .metric-number { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- SCROLL PROGRESS INDICATOR -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+    
+    <!-- CUSTOM CURSOR -->
+    <div class="custom-cursor" id="customCursor"></div>
+    
+    <!-- PROFESSIONAL LOADING SCREEN -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-particles">
+            <!-- Particles will be generated by JavaScript -->
+        </div>
+        <div class="loading-logo">Stick2Earn</div>
+    </div>
+
+    <!-- 3D NAVIGATION -->
+    <nav class="nav-3d fixed w-full z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold gradient-text">Stick2Earn</div>
+                    <div class="text-sm ml-2" style="color: var(--neutral-dark);">Rideshare Billboard Advertising</div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#" class="nav-link-3d active px-3 py-2 text-sm font-medium" onclick="showPage('home')">Home</a>
+                        <a href="#" class="nav-link-3d px-3 py-2 text-sm font-medium" onclick="showPage('about')">About</a>
+                        <a href="#" class="nav-link-3d px-3 py-2 text-sm font-medium" onclick="showPage('services')">Services</a>
+                        <a href="#" class="nav-link-3d px-3 py-2 text-sm font-medium" onclick="showPage('contact')">Contact</a>
+                        <button class="btn-3d text-white px-6 py-2 rounded-lg font-medium">Get Started</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <!-- INSANE HERO SECTION -->
+        <section class="hero-3d hero-bg pt-20 pb-32 relative min-h-screen flex items-center">
+            <div class="floating-elements">
+                <div class="floating-shape"></div>
+                <div class="floating-shape"></div>
+                <div class="floating-shape"></div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="text-3d">
+                        <h1 class="text-5xl md:text-7xl font-black text-white mb-8 scroll-reveal">
+                            <span class="gradient-text">Rideshare</span><br>
+                            Billboard Advertising<br>
+                            <span class="text-blue-300">Platform</span>
+                        </h1>
+                        <p class="text-xl md:text-2xl text-white/90 mb-12 leading-relaxed scroll-reveal">
+                            Turn every Uber, Lyft, and taxi ride into a mobile billboard. Reach targeted audiences 
+                            through strategic rooftop displays and vehicle wraps with real-time route optimization.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-6 scroll-reveal">
+                            <button class="btn-3d text-white px-10 py-4 rounded-xl font-bold text-lg">
+                                🚗 Start Advertising on Rides
+                            </button>
+                            <button class="border-2 border-white/80 text-white px-10 py-4 rounded-xl font-bold text-lg hover:bg-white hover:text-gray-900 transition-all duration-300" onclick="showPage('services')">
+                                🚕 View Fleet Options
+                            </button>
+                        </div>
+                        
+                        <!-- ANIMATED STATS PREVIEW -->
+                        <div class="grid grid-cols-3 gap-6 mt-16 scroll-reveal">
+                            <div class="stat-3d text-center stagger-item">
+                                <div class="text-3xl font-black text-white mb-2 counter" data-target="25000">0</div>
+                                <div class="text-white/80 text-sm">Active Drivers</div>
+                            </div>
+                            <div class="stat-3d text-center stagger-item">
+                                <div class="text-3xl font-black text-white mb-2 counter" data-target="2800000">0</div>
+                                <div class="text-white/80 text-sm">Daily Rides</div>
+                            </div>
+                            <div class="stat-3d text-center stagger-item">
+                                <div class="text-3xl font-black text-white mb-2 counter" data-target="63">0</div>
+                                <div class="text-white/80 text-sm">Cities</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-center items-center">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl">
+                            <!-- Realistic Taxi Scene with Driver -->
+                            <div class="car-3d-container">
+                                <div class="relative bg-gradient-to-br from-blue-50 to-purple-50 p-8 rounded-3xl">
+                                    <svg width="350" height="280" viewBox="0 0 350 280" class="mega-car">
+                                        <!-- Street Background -->
+                                        <rect x="0" y="220" width="350" height="60" fill="#4A5568"/>
+                                        <rect x="0" y="240" width="350" height="4" fill="#FFF" opacity="0.8"/>
+                                        
+                                        <!-- Realistic Yellow Taxi -->
+                                        <g transform="translate(50, 120)">
+                                            <!-- Car Shadow -->
+                                            <ellipse cx="125" cy="90" rx="110" ry="15" fill="#000" opacity="0.2"/>
+                                            
+                                            <!-- Main Car Body -->
+                                            <path d="M20 60 Q20 50 30 50 L220 50 Q230 50 230 60 L230 80 Q230 85 225 85 L25 85 Q20 85 20 80 Z" fill="#FFD700" stroke="#E6B800" stroke-width="2"/>
+                                            
+                                            <!-- Car Hood -->
+                                            <path d="M20 60 Q20 55 25 55 L80 55 Q85 55 85 60 L85 75 L20 75 Z" fill="#FFE55C"/>
+                                            
+                                            <!-- Car Trunk -->
+                                            <path d="M165 60 Q165 55 170 55 L225 55 Q230 55 230 60 L230 75 L165 75 Z" fill="#FFE55C"/>
+                                            
+                                            <!-- Windshield -->
+                                            <path d="M85 35 Q85 30 90 30 L160 30 Q165 30 165 35 L165 55 L85 55 Z" fill="#87CEEB" opacity="0.9"/>
+                                            
+                                            <!-- Side Windows -->
+                                            <rect x="90" y="40" width="25" height="20" rx="2" fill="#87CEEB" opacity="0.8"/>
+                                            <rect x="135" y="40" width="25" height="20" rx="2" fill="#87CEEB" opacity="0.8"/>
+                                            
+                                            <!-- Realistic Driver Silhouette -->
+                                            <g transform="translate(95, 35)">
+                                                <!-- Driver Head -->
+                                                <circle cx="8" cy="8" r="6" fill="#8B4513"/>
+                                                <!-- Driver Hair -->
+                                                <path d="M2 5 Q8 2 14 5 Q14 8 8 8 Q2 8 2 5" fill="#2D1810"/>
+                                                <!-- Driver Shoulders -->
+                                                <rect x="3" y="12" width="10" height="8" rx="2" fill="#4A90E2"/>
+                                                <!-- Steering Wheel -->
+                                                <circle cx="18" cy="15" r="3" fill="#2C2C2C" stroke="#666" stroke-width="1"/>
+                                            </g>
+                                            
+                                            <!-- Taxi Details -->
+                                            <rect x="40" y="65" width="15" height="8" rx="2" fill="#FF4444"/>
+                                            <rect x="195" y="65" width="15" height="8" rx="2" fill="#FF4444"/>
+                                            
+                                            <!-- Wheels with Realistic Details -->
+                                            <g>
+                                                <circle cx="60" cy="90" r="15" fill="#1A1A1A"/>
+                                                <circle cx="60" cy="90" r="12" fill="#2C2C2C"/>
+                                                <circle cx="60" cy="90" r="8" fill="#666"/>
+                                                <circle cx="60" cy="90" r="4" fill="#999"/>
+                                            </g>
+                                            <g>
+                                                <circle cx="190" cy="90" r="15" fill="#1A1A1A"/>
+                                                <circle cx="190" cy="90" r="12" fill="#2C2C2C"/>
+                                                <circle cx="190" cy="90" r="8" fill="#666"/>
+                                                <circle cx="190" cy="90" r="4" fill="#999"/>
+                                            </g>
+                                            
+                                            <!-- Taxi Roof Sign -->
+                                            <rect x="100" y="15" width="50" height="20" rx="3" fill="#FF4444"/>
+                                            <text x="125" y="28" text-anchor="middle" fill="white" font-size="10" font-weight="bold">TAXI</text>
+                                            
+                                            <!-- Door Handles -->
+                                            <rect x="115" y="68" width="4" height="2" rx="1" fill="#C0C0C0"/>
+                                            <rect x="155" y="68" width="4" height="2" rx="1" fill="#C0C0C0"/>
+                                        </g>
+                                        
+                                        <!-- Rooftop Billboard -->
+                                        <rect x="80" y="40" width="190" height="50" rx="8" fill="#3B82F6" stroke="#1E40AF" stroke-width="3"/>
+                                        <text x="175" y="58" text-anchor="middle" fill="white" font-size="14" font-weight="bold">Stick2Earn</text>
+                                        <text x="175" y="75" text-anchor="middle" fill="#FFD700" font-size="11">Premium Mobile Advertising</text>
+                                        
+                                        <!-- Billboard Support Poles -->
+                                        <rect x="170" y="90" width="10" height="30" fill="#666"/>
+                                        
+                                        <!-- Side Panel Advertisement -->
+                                        <rect x="70" y="175" width="120" height="30" rx="4" fill="#8B5CF6"/>
+                                        <text x="130" y="192" text-anchor="middle" fill="white" font-size="10" font-weight="bold">Stick2Earn.com</text>
+                                        <text x="130" y="202" text-anchor="middle" fill="#FFD700" font-size="8">Call: 1-800-STICK2EARN</text>
+                                        
+                                        <!-- Realistic Person Standing Next to Car -->
+                                        <g transform="translate(280, 140)">
+                                            <!-- Person Shadow -->
+                                            <ellipse cx="15" cy="75" rx="12" ry="3" fill="#000" opacity="0.3"/>
+                                            
+                                            <!-- Person Body -->
+                                            <rect x="10" y="35" width="10" height="25" rx="2" fill="#2E86AB"/>
+                                            
+                                            <!-- Person Head -->
+                                            <circle cx="15" cy="25" r="8" fill="#D4A574"/>
+                                            
+                                            <!-- Person Hair -->
+                                            <path d="M7 20 Q15 15 23 20 Q23 25 15 25 Q7 25 7 20" fill="#4A4A4A"/>
+                                            
+                                            <!-- Person Arms -->
+                                            <rect x="5" y="38" width="4" height="15" rx="2" fill="#D4A574"/>
+                                            <rect x="21" y="38" width="4" height="15" rx="2" fill="#D4A574"/>
+                                            
+                                            <!-- Person Legs -->
+                                            <rect x="11" y="58" width="3" height="18" rx="1" fill="#2C3E50"/>
+                                            <rect x="16" y="58" width="3" height="18" rx="1" fill="#2C3E50"/>
+                                            
+                                            <!-- Person Shoes -->
+                                            <ellipse cx="12" cy="77" rx="3" ry="2" fill="#1A1A1A"/>
+                                            <ellipse cx="18" cy="77" rx="3" ry="2" fill="#1A1A1A"/>
+                                            
+                                            <!-- Person holding phone -->
+                                            <rect x="22" y="45" width="3" height="5" rx="1" fill="#2C2C2C"/>
+                                        </g>
+                                    </svg>
+                                    <div class="text-center mt-6">
+                                        <div class="text-xl font-bold text-yellow-600">🚕 Professional Taxi Advertising</div>
+                                        <div class="text-sm text-gray-600">Premium rooftop displays with professional drivers</div>
+                                        <div class="text-xs text-gray-500 mt-2">Real drivers, real routes, real results</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Realistic Uber Scene with Passengers -->
+                            <div class="car-3d-container">
+                                <div class="relative bg-gradient-to-br from-green-50 to-blue-50 p-8 rounded-3xl">
+                                    <svg width="350" height="280" viewBox="0 0 350 280" class="mega-car">
+                                        <!-- Street Background -->
+                                        <rect x="0" y="220" width="350" height="60" fill="#4A5568"/>
+                                        <rect x="0" y="240" width="350" height="4" fill="#FFF" opacity="0.8"/>
+                                        
+                                        <!-- Modern Sedan (Uber Style) -->
+                                        <g transform="translate(40, 130)">
+                                            <!-- Car Shadow -->
+                                            <ellipse cx="135" cy="80" rx="120" ry="12" fill="#000" opacity="0.2"/>
+                                            
+                                            <!-- Main Car Body -->
+                                            <path d="M25 45 Q25 40 30 40 L240 40 Q245 40 245 45 L245 70 Q245 75 240 75 L30 75 Q25 75 25 70 Z" fill="#2C2C54" stroke="#1A1A2E" stroke-width="2"/>
+                                            
+                                            <!-- Car Hood -->
+                                            <path d="M25 45 Q25 42 28 42 L90 42 Q93 42 93 45 L93 65 L25 65 Z" fill="#3C3C6E"/>
+                                            
+                                            <!-- Car Trunk -->
+                                            <path d="M177 45 Q177 42 180 42 L242 42 Q245 42 245 45 L245 65 L177 65 Z" fill="#3C3C6E"/>
+                                            
+                                            <!-- Windshield -->
+                                            <path d="M93 25 Q93 22 96 22 L174 22 Q177 22 177 25 L177 45 L93 45 Z" fill="#87CEEB" opacity="0.9"/>
+                                            
+                                            <!-- Side Windows -->
+                                            <rect x="98" y="30" width="30" height="18" rx="2" fill="#87CEEB" opacity="0.8"/>
+                                            <rect x="142" y="30" width="30" height="18" rx="2" fill="#87CEEB" opacity="0.8"/>
+                                            
+                                            <!-- Realistic Driver -->
+                                            <g transform="translate(102, 25)">
+                                                <!-- Driver Head -->
+                                                <circle cx="8" cy="8" r="6" fill="#C4A574"/>
+                                                <!-- Driver Hair -->
+                                                <path d="M2 5 Q8 2 14 5 Q14 8 8 8 Q2 8 2 5" fill="#8B4513"/>
+                                                <!-- Driver Shirt -->
+                                                <rect x="3" y="12" width="10" height="8" rx="2" fill="#E74C3C"/>
+                                                <!-- Steering Wheel -->
+                                                <circle cx="18" cy="15" r="3" fill="#2C2C2C" stroke="#666" stroke-width="1"/>
+                                            </g>
+                                            
+                                            <!-- Passenger in Back -->
+                                            <g transform="translate(146, 25)">
+                                                <!-- Passenger Head -->
+                                                <circle cx="8" cy="8" r="6" fill="#F4C2A1"/>
+                                                <!-- Passenger Hair -->
+                                                <path d="M2 4 Q8 1 14 4 Q14 9 8 9 Q2 9 2 4" fill="#2D1810"/>
+                                                <!-- Passenger Clothing -->
+                                                <rect x="3" y="12" width="10" height="8" rx="2" fill="#3498DB"/>
+                                            </g>
+                                            
+                                            <!-- Uber Logo on Door -->
+                                            <circle cx="135" cy="55" r="8" fill="white"/>
+                                            <text x="135" y="59" text-anchor="middle" fill="black" font-size="10" font-weight="bold">U</text>
+                                            
+                                            <!-- Realistic Wheels -->
+                                            <g>
+                                                <circle cx="70" cy="80" r="14" fill="#1A1A1A"/>
+                                                <circle cx="70" cy="80" r="11" fill="#2C2C2C"/>
+                                                <circle cx="70" cy="80" r="7" fill="#666"/>
+                                                <circle cx="70" cy="80" r="3" fill="#999"/>
+                                            </g>
+                                            <g>
+                                                <circle cx="200" cy="80" r="14" fill="#1A1A1A"/>
+                                                <circle cx="200" cy="80" r="11" fill="#2C2C2C"/>
+                                                <circle cx="200" cy="80" r="7" fill="#666"/>
+                                                <circle cx="200" cy="80" r="3" fill="#999"/>
+                                            </g>
+                                            
+                                            <!-- Door Handles -->
+                                            <rect x="125" y="58" width="4" height="2" rx="1" fill="#C0C0C0"/>
+                                            <rect x="165" y="58" width="4" height="2" rx="1" fill="#C0C0C0"/>
+                                            
+                                            <!-- Side Mirrors -->
+                                            <ellipse cx="95" cy="35" rx="3" ry="2" fill="#2C2C54"/>
+                                            <ellipse cx="175" cy="35" rx="3" ry="2" fill="#2C2C54"/>
+                                        </g>
+                                        
+                                        <!-- Rooftop Billboard -->
+                                        <rect x="70" y="35" width="210" height="55" rx="10" fill="#00D4AA" stroke="#00B894" stroke-width="3"/>
+                                        <text x="175" y="55" text-anchor="middle" fill="white" font-size="16" font-weight="bold">Stick2Earn</text>
+                                        <text x="175" y="72" text-anchor="middle" fill="#FFD700" font-size="12">Smart Rideshare Advertising</text>
+                                        
+                                        <!-- Billboard Support -->
+                                        <rect x="170" y="90" width="10" height="40" fill="#666"/>
+                                        
+                                        <!-- Side Panel Ad -->
+                                        <rect x="60" y="175" width="130" height="25" rx="4" fill="#6366F1"/>
+                                        <text x="125" y="190" text-anchor="middle" fill="white" font-size="10" font-weight="bold">Download Our App Today!</text>
+                                        
+                                        <!-- Person Waiting for Ride -->
+                                        <g transform="translate(290, 135)">
+                                            <!-- Person Shadow -->
+                                            <ellipse cx="15" cy="80" rx="10" ry="3" fill="#000" opacity="0.3"/>
+                                            
+                                            <!-- Person Body -->
+                                            <rect x="12" y="40" width="8" height="22" rx="2" fill="#E67E22"/>
+                                            
+                                            <!-- Person Head -->
+                                            <circle cx="16" cy="28" r="7" fill="#F4C2A1"/>
+                                            
+                                            <!-- Person Hair -->
+                                            <path d="M9 23 Q16 18 23 23 Q23 28 16 28 Q9 28 9 23" fill="#8B4513"/>
+                                            
+                                            <!-- Person Arms -->
+                                            <rect x="7" y="42" width="3" height="12" rx="1" fill="#F4C2A1"/>
+                                            <rect x="22" y="42" width="3" height="12" rx="1" fill="#F4C2A1"/>
+                                            
+                                            <!-- Person Legs -->
+                                            <rect x="13" y="60" width="3" height="16" rx="1" fill="#2C3E50"/>
+                                            <rect x="17" y="60" width="3" height="16" rx="1" fill="#2C3E50"/>
+                                            
+                                            <!-- Person Shoes -->
+                                            <ellipse cx="14" cy="78" rx="2" ry="2" fill="#1A1A1A"/>
+                                            <ellipse cx="19" cy="78" rx="2" ry="2" fill="#1A1A1A"/>
+                                            
+                                            <!-- Phone in hand -->
+                                            <rect x="23" y="48" width="2" height="4" rx="1" fill="#2C2C2C"/>
+                                            
+                                            <!-- Bag -->
+                                            <rect x="8" y="50" width="4" height="6" rx="1" fill="#8B4513"/>
+                                        </g>
+                                    </svg>
+                                    <div class="text-center mt-6">
+                                        <div class="text-xl font-bold text-green-600">🚗 Smart Rideshare Advertising</div>
+                                        <div class="text-sm text-gray-600">Dynamic targeting with real passengers</div>
+                                        <div class="text-xs text-gray-500 mt-2">AI-powered route optimization</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MIND-BLOWING FEATURES SECTION -->
+        <section class="py-32 bg-white relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-20">
+                    <h2 class="text-4xl md:text-6xl font-black text-gray-900 mb-6 scroll-reveal">
+                        <span class="gradient-text">Why Choose</span> Rideshare Advertising
+                    </h2>
+                    <p class="text-xl text-gray-600 max-w-4xl mx-auto scroll-reveal">
+                        Transform every ride into a targeted advertising opportunity. Our platform connects your brand 
+                        with millions of passengers through strategic partnerships with Uber, Lyft, and taxi fleets.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-12 mb-20">
+                    <div class="card-3d interactive-card bg-white p-10 rounded-2xl shadow-xl scroll-reveal stagger-item">
+                        <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-8 micro-bounce" style="background: linear-gradient(45deg, var(--secondary-coral), var(--accent-gold));">
+                            <span class="text-2xl">🎯</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Smart Route Targeting</h3>
+                        <p class="text-gray-600 mb-6">
+                            Our AI analyzes rideshare pickup/dropoff patterns, passenger demographics, and high-traffic 
+                            routes to ensure your billboard ads reach the right audience during peak travel times.
+                        </p>
+                        <ul class="space-y-3 text-gray-600">
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+                                Airport & business district targeting
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+                                Rush hour optimization
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+                                Event-based route planning
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card-3d interactive-card bg-white p-10 rounded-2xl shadow-xl scroll-reveal stagger-item">
+                        <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-8 micro-bounce" style="background: linear-gradient(45deg, var(--primary-navy), var(--secondary-coral));">
+                            <span class="text-2xl">📊</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Real-Time Ride Analytics</h3>
+                        <p class="text-gray-600 mb-6">
+                            Track your billboard performance with live ride data, passenger exposure metrics, 
+                            and geographic heat maps showing exactly where your ads are making the biggest impact.
+                        </p>
+                        <ul class="space-y-3 text-gray-600">
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+                                Live ride tracking & GPS data
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+                                Passenger exposure metrics
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+                                Route performance heatmaps
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card-3d interactive-card bg-white p-10 rounded-2xl shadow-xl scroll-reveal stagger-item">
+                        <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-8 micro-bounce" style="background: linear-gradient(45deg, var(--accent-gold), var(--primary-navy));">
+                            <span class="text-2xl">🔒</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Driver Partnership Network</h3>
+                        <p class="text-gray-600 mb-6">
+                            Access our vetted network of 25,000+ Uber, Lyft, and taxi drivers who earn extra income 
+                            by displaying your billboard ads during their regular driving hours.
+                        </p>
+                        <ul class="space-y-3 text-gray-600">
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-purple-500 rounded-full mr-3"></span>
+                                Verified driver network
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-purple-500 rounded-full mr-3"></span>
+                                Automatic driver payments
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-purple-500 rounded-full mr-3"></span>
+                                Quality assurance monitoring
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- INTERACTIVE COVERAGE MAP -->
+                <div class="grid lg:grid-cols-3 gap-12 mb-20">
+                    <div class="lg:col-span-2">
+                        <div class="card-3d bg-white p-10 rounded-3xl shadow-xl scroll-reveal">
+                            <h3 class="text-3xl font-bold text-gray-900 mb-8">🗺️ Interactive Coverage Map</h3>
+                            <div class="heat-map relative h-96 rounded-2xl overflow-hidden">
+                                <!-- Simulated Map Background -->
+                                <div class="absolute inset-0 bg-gradient-to-br from-blue-900 via-teal-800 to-green-700"></div>
+                                
+                                <!-- City Labels -->
+                                <div class="absolute top-4 left-4 text-white font-bold">New York</div>
+                                <div class="absolute top-12 right-8 text-white font-bold">Boston</div>
+                                <div class="absolute bottom-16 left-8 text-white font-bold">Miami</div>
+                                <div class="absolute top-8 left-1/3 text-white font-bold">Chicago</div>
+                                <div class="absolute bottom-8 right-1/4 text-white font-bold">Los Angeles</div>
+                                <div class="absolute top-1/3 right-12 text-white font-bold">San Francisco</div>
+                                
+                                <!-- Heat Points -->
+                                <div class="heat-point" style="top: 20%; left: 15%; animation-delay: 0s;"></div>
+                                <div class="heat-point" style="top: 15%; right: 10%; animation-delay: 0.5s;"></div>
+                                <div class="heat-point" style="bottom: 20%; left: 12%; animation-delay: 1s;"></div>
+                                <div class="heat-point" style="top: 25%; left: 35%; animation-delay: 1.5s;"></div>
+                                <div class="heat-point" style="bottom: 15%; right: 25%; animation-delay: 2s;"></div>
+                                <div class="heat-point" style="top: 35%; right: 15%; animation-delay: 2.5s;"></div>
+                                <div class="heat-point" style="top: 45%; left: 25%; animation-delay: 3s;"></div>
+                                <div class="heat-point" style="bottom: 35%; right: 35%; animation-delay: 3.5s;"></div>
+                                <div class="heat-point" style="top: 60%; left: 45%; animation-delay: 4s;"></div>
+                                <div class="heat-point" style="bottom: 25%; left: 55%; animation-delay: 4.5s;"></div>
+                                
+                                <!-- Coverage Overlay -->
+                                <div class="absolute inset-0 bg-gradient-radial from-transparent via-orange-500/20 to-transparent opacity-60"></div>
+                            </div>
+                            
+                            <div class="mt-8 grid grid-cols-3 gap-6 text-center">
+                                <div class="metric-card bg-gradient-to-r from-blue-50 to-purple-50">
+                                    <div class="text-2xl font-black text-blue-600">63</div>
+                                    <div class="text-sm text-gray-600">Active Cities</div>
+                                </div>
+                                <div class="metric-card bg-gradient-to-r from-green-50 to-blue-50">
+                                    <div class="text-2xl font-black text-green-600">2.8M</div>
+                                    <div class="text-sm text-gray-600">Daily Impressions</div>
+                                </div>
+                                <div class="metric-card bg-gradient-to-r from-purple-50 to-pink-50">
+                                    <div class="text-2xl font-black text-purple-600">95%</div>
+                                    <div class="text-sm text-gray-600">Urban Coverage</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-8">
+                        <div class="card-3d bg-gradient-to-r from-blue-50 to-purple-50 p-8 rounded-2xl scroll-reveal">
+                            <h4 class="text-xl font-bold text-gray-900 mb-6">🚗 Multi-Platform Coverage</h4>
+                            <div class="space-y-4">
+                                <div class="bg-white p-4 rounded-lg flex justify-between items-center">
+                                    <div>
+                                        <div class="font-bold text-blue-600">Uber Network</div>
+                                        <div class="text-sm text-gray-600">Premium rideshare</div>
+                                    </div>
+                                    <div class="text-2xl font-black text-blue-600">15K+</div>
+                                </div>
+                                <div class="bg-white p-4 rounded-lg flex justify-between items-center">
+                                    <div>
+                                        <div class="font-bold text-green-600">Lyft Network</div>
+                                        <div class="text-sm text-gray-600">Community focused</div>
+                                    </div>
+                                    <div class="text-2xl font-black text-green-600">8.5K+</div>
+                                </div>
+                                <div class="bg-white p-4 rounded-lg flex justify-between items-center">
+                                    <div>
+                                        <div class="font-bold text-purple-600">Taxi Fleets</div>
+                                        <div class="text-sm text-gray-600">Traditional cabs</div>
+                                    </div>
+                                    <div class="text-2xl font-black text-purple-600">2.5K+</div>
+                                </div>
+                                <div class="bg-white p-4 rounded-lg flex justify-between items-center">
+                                    <div>
+                                        <div class="font-bold text-orange-600">Food Delivery</div>
+                                        <div class="text-sm text-gray-600">DoorDash, UberEats</div>
+                                    </div>
+                                    <div class="text-2xl font-black text-orange-600">1.2K+</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card-3d bg-gradient-to-r from-green-50 to-blue-50 p-8 rounded-2xl scroll-reveal">
+                            <h4 class="text-xl font-bold text-gray-900 mb-6">⚡ Quick Campaign Launch</h4>
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-blue-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-4">1</div>
+                                    <div>
+                                        <div class="font-semibold">Upload Billboard Design</div>
+                                        <div class="text-sm text-gray-600">10 minutes</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-green-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-4">2</div>
+                                    <div>
+                                        <div class="font-semibold">Select Routes & Drivers</div>
+                                        <div class="text-sm text-gray-600">15 minutes</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-purple-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-4">3</div>
+                                    <div>
+                                        <div class="font-semibold">Go Live on Vehicles</div>
+                                        <div class="text-sm text-gray-600">Within 24 hours</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INSANE TESTIMONIALS -->
+        <section class="py-32 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-20">
+                    <h2 class="text-4xl md:text-6xl font-black text-gray-900 mb-6 scroll-reveal">
+                        <span class="gradient-text">Success</span> Stories
+                    </h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto scroll-reveal">
+                        Discover how leading brands achieved extraordinary results with our revolutionary platform
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="testimonial-3d bg-white p-8 rounded-2xl shadow-xl scroll-reveal">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center overflow-hidden">
+                                <svg width="64" height="64" viewBox="0 0 64 64">
+                                    <!-- Professional Male Executive -->
+                                    <circle cx="32" cy="32" r="32" fill="#E8F4FD"/>
+                                    <!-- Face -->
+                                    <circle cx="32" cy="28" r="12" fill="#D4A574"/>
+                                    <!-- Hair -->
+                                    <path d="M20 22 Q32 16 44 22 Q44 28 32 28 Q20 28 20 22" fill="#4A4A4A"/>
+                                    <!-- Eyes -->
+                                    <circle cx="28" cy="26" r="1.5" fill="#2C3E50"/>
+                                    <circle cx="36" cy="26" r="1.5" fill="#2C3E50"/>
+                                    <!-- Nose -->
+                                    <ellipse cx="32" cy="30" rx="1" ry="2" fill="#C4A574"/>
+                                    <!-- Mouth -->
+                                    <path d="M29 33 Q32 35 35 33" stroke="#8B4513" stroke-width="1" fill="none"/>
+                                    <!-- Suit -->
+                                    <rect x="22" y="40" width="20" height="24" rx="2" fill="#2C3E50"/>
+                                    <!-- Tie -->
+                                    <rect x="30" y="40" width="4" height="20" rx="1" fill="#3B82F6"/>
+                                    <!-- Shirt -->
+                                    <rect x="26" y="40" width="12" height="8" rx="1" fill="#FFFFFF"/>
+                                </svg>
+                            </div>
+                            <div class="ml-4">
+                                <div class="font-bold text-gray-900">Michael Chen</div>
+                                <div class="text-gray-600">CMO, TechCorp Global</div>
+                                <div class="text-sm text-blue-600">Fortune 100 Company</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 italic mb-6">
+                            "Stick2Earn's rideshare billboard network delivered incredible results. Our restaurant 
+                            chain saw a 320% increase in foot traffic from targeted routes near business districts. 
+                            The real-time ride tracking showed exactly which areas drove the most customers."
+                        </p>
+                        <div class="flex items-center text-yellow-500">
+                            ⭐⭐⭐⭐⭐
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-3d bg-white p-8 rounded-2xl shadow-xl scroll-reveal">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-blue-600 rounded-full flex items-center justify-center overflow-hidden">
+                                <svg width="64" height="64" viewBox="0 0 64 64">
+                                    <!-- Professional Female Executive -->
+                                    <circle cx="32" cy="32" r="32" fill="#F0FDF4"/>
+                                    <!-- Face -->
+                                    <circle cx="32" cy="28" r="12" fill="#F4C2A1"/>
+                                    <!-- Hair -->
+                                    <path d="M18 20 Q32 14 46 20 Q46 32 32 32 Q18 32 18 20" fill="#8B4513"/>
+                                    <!-- Eyes -->
+                                    <circle cx="28" cy="26" r="1.5" fill="#2C3E50"/>
+                                    <circle cx="36" cy="26" r="1.5" fill="#2C3E50"/>
+                                    <!-- Eyelashes -->
+                                    <path d="M26 24 L28 25 L30 24" stroke="#2C3E50" stroke-width="0.5" fill="none"/>
+                                    <path d="M34 24 L36 25 L38 24" stroke="#2C3E50" stroke-width="0.5" fill="none"/>
+                                    <!-- Nose -->
+                                    <ellipse cx="32" cy="30" rx="1" ry="2" fill="#E8B896"/>
+                                    <!-- Mouth -->
+                                    <path d="M29 33 Q32 35 35 33" stroke="#C4A574" stroke-width="1" fill="none"/>
+                                    <!-- Lipstick -->
+                                    <ellipse cx="32" cy="33.5" rx="3" ry="1" fill="#E74C3C" opacity="0.6"/>
+                                    <!-- Business Suit -->
+                                    <rect x="22" y="40" width="20" height="24" rx="2" fill="#1F2937"/>
+                                    <!-- Blouse -->
+                                    <rect x="26" y="40" width="12" height="8" rx="1" fill="#FFFFFF"/>
+                                    <!-- Necklace -->
+                                    <circle cx="32" cy="42" r="2" fill="#FFD700"/>
+                                </svg>
+                            </div>
+                            <div class="ml-4">
+                                <div class="font-bold text-gray-900">Sarah Rodriguez</div>
+                                <div class="text-gray-600">VP Marketing, RetailMax Inc.</div>
+                                <div class="text-sm text-green-600">National Retail Chain</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 italic mb-6">
+                            "The airport route targeting was perfect for our travel app launch. We reached 
+                            thousands of business travelers during their Uber rides to and from airports. 
+                            Our app downloads increased 280% in the first month of the campaign!"
+                        </p>
+                        <div class="flex items-center text-yellow-500">
+                            ⭐⭐⭐⭐⭐
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-3d bg-white p-8 rounded-2xl shadow-xl scroll-reveal">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-600 rounded-full flex items-center justify-center overflow-hidden">
+                                <svg width="64" height="64" viewBox="0 0 64 64">
+                                    <!-- Professional Male with Beard -->
+                                    <circle cx="32" cy="32" r="32" fill="#FDF2F8"/>
+                                    <!-- Face -->
+                                    <circle cx="32" cy="28" r="12" fill="#D4A574"/>
+                                    <!-- Hair -->
+                                    <path d="M20 20 Q32 14 44 20 Q44 26 32 26 Q20 26 20 20" fill="#2D1810"/>
+                                    <!-- Beard -->
+                                    <path d="M24 32 Q32 38 40 32 Q40 36 32 36 Q24 36 24 32" fill="#2D1810"/>
+                                    <!-- Eyes -->
+                                    <circle cx="28" cy="26" r="1.5" fill="#2C3E50"/>
+                                    <circle cx="36" cy="26" r="1.5" fill="#2C3E50"/>
+                                    <!-- Glasses -->
+                                    <circle cx="28" cy="26" r="4" fill="none" stroke="#2C3E50" stroke-width="1"/>
+                                    <circle cx="36" cy="26" r="4" fill="none" stroke="#2C3E50" stroke-width="1"/>
+                                    <line x1="32" y1="26" x2="32" y2="26" stroke="#2C3E50" stroke-width="2"/>
+                                    <!-- Nose -->
+                                    <ellipse cx="32" cy="30" rx="1" ry="2" fill="#C4A574"/>
+                                    <!-- Mouth -->
+                                    <path d="M29 33 Q32 35 35 33" stroke="#8B4513" stroke-width="1" fill="none"/>
+                                    <!-- Casual Shirt -->
+                                    <rect x="22" y="40" width="20" height="24" rx="2" fill="#8B5CF6"/>
+                                    <!-- Collar -->
+                                    <path d="M26 40 L32 44 L38 40" fill="#7C3AED"/>
+                                </svg>
+                            </div>
+                            <div class="ml-4">
+                                <div class="font-bold text-gray-900">David Thompson</div>
+                                <div class="text-gray-600">Founder, FoodStar Brands</div>
+                                <div class="text-sm text-purple-600">Restaurant Empire</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 italic mb-6">
+                            "Our food delivery startup needed to reach hungry customers during lunch hours. 
+                            Stick2Earn's Uber Eats driver network was perfect - we advertised on delivery vehicles 
+                            in business districts and saw 180% growth in lunch orders within 3 weeks!"
+                        </p>
+                        <div class="flex items-center text-yellow-500">
+                            ⭐⭐⭐⭐⭐
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE ROI CALCULATOR SECTION -->
+        <section class="py-32 bg-gradient-to-r from-blue-900 via-purple-900 to-pink-900 text-white relative overflow-hidden">
+            <div class="parallax-container">
+                <div class="parallax-layer parallax-bg">
+                    <div class="absolute inset-0 bg-gradient-to-r from-blue-900/50 via-purple-900/50 to-pink-900/50"></div>
+                </div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-20">
+                    <h2 class="text-4xl md:text-6xl font-black mb-6 scroll-reveal">
+                        Calculate Your <span class="gradient-text">ROI</span>
+                    </h2>
+                    <p class="text-xl text-white/90 max-w-3xl mx-auto scroll-reveal">
+                        See the potential return on investment for your mobile advertising campaign
+                    </p>
+                </div>
+                
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div class="roi-calculator scroll-reveal">
+                        <h3 class="text-3xl font-bold mb-8">Campaign Parameters</h3>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-lg font-semibold mb-3">Monthly Budget ($)</label>
+                                <input type="number" id="budget" class="calculator-input w-full" placeholder="10,000" value="10000" oninput="calculateROI()">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-lg font-semibold mb-3">Target Cities</label>
+                                <select id="cities" class="calculator-input w-full" onchange="calculateROI()">
+                                    <option value="1">1 City</option>
+                                    <option value="3" selected>3 Cities</option>
+                                    <option value="5">5 Cities</option>
+                                    <option value="10">10+ Cities</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-lg font-semibold mb-3">Campaign Duration (Months)</label>
+                                <input type="range" id="duration" min="1" max="12" value="6" class="w-full" oninput="calculateROI(); updateDurationLabel()">
+                                <div class="flex justify-between text-sm mt-2">
+                                    <span>1 Month</span>
+                                    <span id="durationLabel" class="font-bold">6 Months</span>
+                                    <span>12 Months</span>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-lg font-semibold mb-3">Industry Type</label>
+                                <select id="industry" class="calculator-input w-full" onchange="calculateROI()">
+                                    <option value="1.2">Retail/E-commerce</option>
+                                    <option value="1.5" selected>Food & Beverage</option>
+                                    <option value="1.8">Technology</option>
+                                    <option value="2.0">Financial Services</option>
+                                    <option value="1.3">Healthcare</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-8">
+                        <div class="roi-result visible" id="roiResult">
+                            <h3 class="text-2xl font-bold mb-6">Projected Results</h3>
+                            
+                            <div class="grid grid-cols-2 gap-6 mb-8">
+                                <div class="metric-card">
+                                    <div class="metric-number" id="impressions">2.4M</div>
+                                    <div class="text-lg font-semibold">Monthly Impressions</div>
+                                </div>
+                                
+                                <div class="metric-card">
+                                    <div class="metric-number" id="reach">850K</div>
+                                    <div class="text-lg font-semibold">Unique Reach</div>
+                                </div>
+                            </div>
+                            
+                            <div class="text-center">
+                                <div class="roi-number" id="roiNumber">340%</div>
+                                <div class="text-2xl font-bold mb-4">Projected ROI</div>
+                                <div class="text-lg opacity-90">Based on industry averages and campaign parameters</div>
+                            </div>
+                        </div>
+                        
+                        <!-- ANIMATED DATA VISUALIZATION -->
+                        <div class="data-viz-container scroll-reveal">
+                            <h4 class="text-xl font-bold mb-6">Campaign Performance Breakdown</h4>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span>Brand Awareness</span>
+                                        <span>85%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span>Lead Generation</span>
+                                        <span>72%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 72%"></div>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span>Conversion Rate</span>
+                                        <span>68%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 68%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- PLATFORM PERFORMANCE STATS -->
+                <div class="mt-32">
+                    <div class="text-center mb-20">
+                        <h3 class="text-4xl md:text-5xl font-black mb-6 scroll-reveal">
+                            Platform <span class="gradient-text">Performance</span>
+                        </h3>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-4 gap-8 text-center">
+                        <div class="stat-3d scroll-reveal">
+                            <div class="text-5xl md:text-6xl font-black mb-4 gradient-text">2.8M+</div>
+                            <div class="text-xl font-semibold mb-2">Daily Rides</div>
+                            <div class="text-white/80">With billboard exposure</div>
+                        </div>
+                        <div class="stat-3d scroll-reveal">
+                            <div class="text-5xl md:text-6xl font-black mb-4 gradient-text">25K+</div>
+                            <div class="text-xl font-semibold mb-2">Active Drivers</div>
+                            <div class="text-white/80">Uber, Lyft & taxi network</div>
+                        </div>
+                        <div class="stat-3d scroll-reveal">
+                            <div class="text-5xl md:text-6xl font-black mb-4 gradient-text">63</div>
+                            <div class="text-xl font-semibold mb-2">Major Cities</div>
+                            <div class="text-white/80">Rideshare coverage</div>
+                        </div>
+                        <div class="stat-3d scroll-reveal">
+                            <div class="text-5xl md:text-6xl font-black mb-4 gradient-text">$2.50</div>
+                            <div class="text-xl font-semibold mb-2">Cost Per Mile</div>
+                            <div class="text-white/80">Average billboard rate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about" class="page">
+        <section class="hero-bg pt-20 pb-32 text-white min-h-screen flex items-center">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+                <div class="text-center">
+                    <h1 class="text-5xl md:text-7xl font-black mb-8 scroll-reveal">
+                        About <span class="gradient-text">Stick2Earn</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl text-white/90 max-w-4xl mx-auto scroll-reveal">
+                        Connecting brands with millions of rideshare passengers through innovative billboard advertising on Uber, Lyft, and taxi networks
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMPANY STORY -->
+        <section class="py-32 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div class="scroll-reveal">
+                        <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-8">
+                            Our <span class="gradient-text">Journey</span>
+                        </h2>
+                        <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                            Founded in 2020 by former Uber executives and advertising veterans, Stick2Earn was born 
+                            from a simple observation: millions of rideshare rides happen daily, but the advertising 
+                            space on these vehicles was completely untapped.
+                        </p>
+                        <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                            What started with 50 Uber drivers in San Francisco has grown into the largest rideshare 
+                            advertising network, connecting brands with passengers across 63 major cities. We've 
+                            facilitated over $150M in advertising spend through our driver network.
+                        </p>
+                        <p class="text-lg text-gray-600 mb-12 leading-relaxed">
+                            Today, we're the go-to platform for rideshare billboard advertising, with 25,000+ active 
+                            drivers earning extra income while helping brands reach 2.8 million daily passengers 
+                            through targeted route-based campaigns.
+                        </p>
+                        
+                        <div class="grid grid-cols-2 gap-8">
+                            <div class="card-3d bg-blue-50 p-6 rounded-xl">
+                                <div class="text-3xl font-black text-blue-600 mb-2">2020</div>
+                                <div class="text-gray-700 font-semibold">Company Founded</div>
+                                <div class="text-gray-600 text-sm">New York City</div>
+                            </div>
+                            <div class="card-3d bg-green-50 p-6 rounded-xl">
+                                <div class="text-3xl font-black text-green-600 mb-2">$150M+</div>
+                                <div class="text-gray-700 font-semibold">Client Ad Spend</div>
+                                <div class="text-gray-600 text-sm">Total managed</div>
+                            </div>
+                            <div class="card-3d bg-purple-50 p-6 rounded-xl">
+                                <div class="text-3xl font-black text-purple-600 mb-2">500+</div>
+                                <div class="text-gray-700 font-semibold">Enterprise Clients</div>
+                                <div class="text-gray-600 text-sm">Worldwide</div>
+                            </div>
+                            <div class="card-3d bg-orange-50 p-6 rounded-xl">
+                                <div class="text-3xl font-black text-orange-600 mb-2">150+</div>
+                                <div class="text-gray-700 font-semibold">Team Members</div>
+                                <div class="text-gray-600 text-sm">Global workforce</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="scroll-reveal">
+                        <div class="card-3d bg-gradient-to-br from-blue-50 to-purple-50 p-10 rounded-3xl">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-8">Core Values & Mission</h3>
+                            
+                            <div class="space-y-6">
+                                <div class="flex items-start">
+                                    <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                                        <span class="text-white text-xl">🚀</span>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-gray-900 mb-2">Innovation First</div>
+                                        <div class="text-gray-600">
+                                            Continuously pushing boundaries with cutting-edge AI, machine learning, 
+                                            and predictive analytics to deliver superior advertising solutions.
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-blue-600 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                                        <span class="text-white text-xl">🎯</span>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-gray-900 mb-2">Results Driven</div>
+                                        <div class="text-gray-600">
+                                            Every campaign is optimized for maximum ROI with transparent reporting 
+                                            and measurable outcomes that exceed client expectations.
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-600 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                                        <span class="text-white text-xl">🤝</span>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-gray-900 mb-2">Client Partnership</div>
+                                        <div class="text-gray-600">
+                                            Building long-term relationships through exceptional service, dedicated 
+                                            support, and collaborative campaign development.
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-12 h-12 bg-gradient-to-r from-orange-500 to-red-600 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                                        <span class="text-white text-xl">🌍</span>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-gray-900 mb-2">Global Impact</div>
+                                        <div class="text-gray-600">
+                                            Expanding worldwide reach while maintaining local market expertise 
+                                            and cultural sensitivity in every campaign.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LEADERSHIP TEAM -->
+        <section class="py-32 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-20">
+                    <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6 scroll-reveal">
+                        Leadership <span class="gradient-text">Team</span>
+                    </h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto scroll-reveal">
+                        Meet the visionaries driving innovation in mobile advertising technology
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+                    <div class="card-3d bg-white p-8 rounded-2xl text-center shadow-xl scroll-reveal">
+                        <div class="w-32 h-32 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white text-3xl font-bold mx-auto mb-6">JS</div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">John Smith</h3>
+                        <div class="text-blue-600 font-semibold mb-4">CEO & Founder</div>
+                        <p class="text-gray-600 mb-6">
+                            Former VP of Digital Innovation at AdTech Global with 18+ years in marketing technology. 
+                            Led digital transformation initiatives for Fortune 100 companies.
+                        </p>
+                        <div class="flex justify-center space-x-4">
+                            <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                                <span class="text-blue-600 text-sm">📧</span>
+                            </div>
+                            <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                                <span class="text-blue-600 text-sm">💼</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-3d bg-white p-8 rounded-2xl text-center shadow-xl scroll-reveal">
+                        <div class="w-32 h-32 bg-gradient-to-r from-green-500 to-blue-600 rounded-full flex items-center justify-center text-white text-3xl font-bold mx-auto mb-6">MJ</div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Maria Johnson</h3>
+                        <div class="text-green-600 font-semibold mb-4">CTO & Co-Founder</div>
+                        <p class="text-gray-600 mb-6">
+                            MIT Computer Science PhD specializing in AI and machine learning. Previously led 
+                            engineering teams at Google and Tesla, pioneering autonomous systems.
+                        </p>
+                        <div class="flex justify-center space-x-4">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                <span class="text-green-600 text-sm">📧</span>
+                            </div>
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                <span class="text-green-600 text-sm">💼</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-3d bg-white p-8 rounded-2xl text-center shadow-xl scroll-reveal">
+                        <div class="w-32 h-32 bg-gradient-to-r from-purple-500 to-pink-600 rounded-full flex items-center justify-center text-white text-3xl font-bold mx-auto mb-6">DB</div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">David Brown</h3>
+                        <div class="text-purple-600 font-semibold mb-4">VP of Global Sales</div>
+                        <p class="text-gray-600 mb-6">
+                            Enterprise sales leader with proven track record at Salesforce and Oracle. 
+                            Expertise in building strategic partnerships and scaling global operations.
+                        </p>
+                        <div class="flex justify-center space-x-4">
+                            <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
+                                <span class="text-purple-600 text-sm">📧</span>
+                            </div>
+                            <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
+                                <span class="text-purple-600 text-sm">💼</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-3d bg-white p-8 rounded-2xl text-center shadow-xl scroll-reveal">
+                        <div class="w-32 h-32 bg-gradient-to-r from-orange-500 to-red-600 rounded-full flex items-center justify-center text-white text-3xl font-bold mx-auto mb-6">SK</div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Sarah Kim</h3>
+                        <div class="text-orange-600 font-semibold mb-4">VP of Product</div>
+                        <p class="text-gray-600 mb-6">
+                            Product visionary from Apple and Uber, specializing in user experience and 
+                            platform scalability. Led product teams serving millions of users globally.
+                        </p>
+                        <div class="flex justify-center space-x-4">
+                            <div class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center">
+                                <span class="text-orange-600 text-sm">📧</span>
+                            </div>
+                            <div class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center">
+                                <span class="text-orange-600 text-sm">💼</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-3d bg-white p-8 rounded-2xl text-center shadow-xl scroll-reveal">
+                        <div class="w-32 h-32 bg-gradient-to-r from-teal-500 to-green-600 rounded-full flex items-center justify-center text-white text-3xl font-bold mx-auto mb-6">RL</div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Robert Lee</h3>
+                        <div class="text-teal-600 font-semibold mb-4">VP of Operations</div>
+                        <p class="text-gray-600 mb-6">
+                            Operations expert from Amazon and FedEx with deep expertise in logistics, 
+                            fleet management, and global supply chain optimization.
+                        </p>
+                        <div class="flex justify-center space-x-4">
+                            <div class="w-8 h-8 bg-teal-100 rounded-full flex items-center justify-center">
+                                <span class="text-teal-600 text-sm">📧</span>
+                            </div>
+                            <div class="w-8 h-8 bg-teal-100 rounded-full flex items-center justify-center">
+                                <span class="text-teal-600 text-sm">💼</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-3d bg-white p-8 rounded-2xl text-center shadow-xl scroll-reveal">
+                        <div class="w-32 h-32 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full flex items-center justify-center text-white text-3xl font-bold mx-auto mb-6">AC</div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Anna Chen</h3>
+                        <div class="text-indigo-600 font-semibold mb-4">VP of Marketing</div>
+                        <p class="text-gray-600 mb-6">
+                            Brand strategist from Nike and Coca-Cola with expertise in global campaigns, 
+                            digital marketing, and customer acquisition at scale.
+                        </p>
+                        <div class="flex justify-center space-x-4">
+                            <div class="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center">
+                                <span class="text-indigo-600 text-sm">📧</span>
+                            </div>
+                            <div class="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center">
+                                <span class="text-indigo-600 text-sm">💼</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMPANY CULTURE -->
+        <section class="py-32 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-20">
+                    <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6 scroll-reveal">
+                        Company <span class="gradient-text">Culture</span>
+                    </h2>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div class="scroll-reveal">
+                        <h3 class="text-3xl font-bold text-gray-900 mb-8">Life at Stick2Earn</h3>
+                        <p class="text-lg text-gray-600 mb-8">
+                            We believe that extraordinary results come from extraordinary people working in an 
+                            environment that fosters creativity, collaboration, and continuous learning.
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <span class="text-white text-sm">🎯</span>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-gray-900">Innovation Time</div>
+                                    <div class="text-gray-600">20% of work time dedicated to personal projects and innovation</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <span class="text-white text-sm">🌍</span>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-gray-900">Remote-First</div>
+                                    <div class="text-gray-600">Flexible work arrangements with global team collaboration</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <span class="text-white text-sm">📚</span>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-gray-900">Learning Budget</div>
+                                    <div class="text-gray-600">$5,000 annual learning and development allowance</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <span class="text-white text-sm">🏆</span>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-gray-900">Performance Rewards</div>
+                                    <div class="text-gray-600">Equity participation and performance-based bonuses</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-6 scroll-reveal">
+                        <div class="card-3d bg-gradient-to-br from-blue-50 to-purple-50 p-6 rounded-xl text-center">
+                            <div class="text-3xl mb-4">🚀</div>
+                            <div class="font-bold text-gray-900 mb-2">Fast Growth</div>
+                            <div class="text-gray-600 text-sm">Career advancement opportunities</div>
+                        </div>
+                        
+                        <div class="card-3d bg-gradient-to-br from-green-50 to-blue-50 p-6 rounded-xl text-center">
+                            <div class="text-3xl mb-4">🤝</div>
+                            <div class="font-bold text-gray-900 mb-2">Team Spirit</div>
+                            <div class="text-gray-600 text-sm">Collaborative environment</div>
+                        </div>
+                        
+                        <div class="card-3d bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-xl text-center">
+                            <div class="text-3xl mb-4">💡</div>
+                            <div class="font-bold text-gray-900 mb-2">Innovation</div>
+                            <div class="text-gray-600 text-sm">Cutting-edge technology</div>
+                        </div>
+                        
+                        <div class="card-3d bg-gradient-to-br from-orange-50 to-red-50 p-6 rounded-xl text-center">
+                            <div class="text-3xl mb-4">🌟</div>
+                            <div class="font-bold text-gray-900 mb-2">Impact</div>
+                            <div class="text-gray-600 text-sm">Meaningful work</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SERVICES PAGE -->
+    <div id="services" class="page">
+        <section class="hero-bg pt-20 pb-32 text-white min-h-screen flex items-center">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+                <div class="text-center">
+                    <h1 class="text-5xl md:text-7xl font-black mb-8 scroll-reveal">
+                        Our <span class="gradient-text">Services</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl text-white/90 max-w-4xl mx-auto scroll-reveal">
+                        Comprehensive mobile advertising solutions designed to transform your marketing strategy and deliver exceptional results
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADVERTISING SERVICES OVERVIEW -->
+        <section class="py-32 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-20">
+                    <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6 scroll-reveal">
+                        Our <span class="gradient-text">Advertising</span> Solutions
+                    </h2>
+                    <p class="text-xl text-gray-600 max-w-4xl mx-auto scroll-reveal">
+                        Comprehensive mobile billboard advertising across multiple vehicle types and platforms
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-12 mb-32">
+                    <div class="card-3d bg-gradient-to-br from-blue-50 to-purple-50 p-10 rounded-3xl shadow-xl scroll-reveal">
+                        <div class="flex justify-center mb-8">
+                            <svg width="200" height="140" viewBox="0 0 200 140" class="hover:scale-105 transition-transform duration-300">
+                                <!-- Taxi Body -->
+                                <rect x="20" y="80" width="160" height="40" rx="10" fill="#FFD700" stroke="#FFA500" stroke-width="2"/>
+                                <!-- Taxi Cabin -->
+                                <rect x="40" y="50" width="120" height="35" rx="8" fill="#FFE55C" stroke="#FFA500" stroke-width="2"/>
+                                <!-- Windows -->
+                                <rect x="50" y="58" width="35" height="20" rx="3" fill="#87CEEB" opacity="0.8"/>
+                                <rect x="115" y="58" width="35" height="20" rx="3" fill="#87CEEB" opacity="0.8"/>
+                                <!-- Wheels -->
+                                <circle cx="50" cy="130" r="12" fill="#2C2C2C" stroke="#666" stroke-width="2"/>
+                                <circle cx="150" cy="130" r="12" fill="#2C2C2C" stroke="#666" stroke-width="2"/>
+                                <circle cx="50" cy="130" r="6" fill="#999"/>
+                                <circle cx="150" cy="130" r="6" fill="#999"/>
+                                <!-- Taxi Sign -->
+                                <rect x="80" y="35" width="40" height="18" rx="3" fill="#FF4444"/>
+                                <text x="100" y="47" text-anchor="middle" fill="white" font-size="8" font-weight="bold">TAXI</text>
+                                <!-- Rooftop Billboard -->
+                                <rect x="30" y="15" width="140" height="25" rx="5" fill="#3B82F6" stroke="#1E40AF" stroke-width="2"/>
+                                <text x="100" y="25" text-anchor="middle" fill="white" font-size="8" font-weight="bold">Stick2Earn</text>
+                                <text x="100" y="34" text-anchor="middle" fill="#FFD700" font-size="6">Mobile Advertising</text>
+                                <!-- Billboard Support -->
+                                <rect x="95" y="40" width="10" height="10" fill="#666"/>
+                                <!-- Side Panel Ad -->
+                                <rect x="25" y="85" width="60" height="18" rx="2" fill="#8B5CF6"/>
+                                <text x="55" y="96" text-anchor="middle" fill="white" font-size="6" font-weight="bold">Stick2Earn.com</text>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">Taxi Billboard Advertising</h3>
+                        <p class="text-gray-600 mb-8 text-center">
+                            Premium billboard displays on traditional taxi fleets in major metropolitan areas. 
+                            High-visibility advertising in dense urban environments with maximum exposure.
+                        </p>
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <span class="text-gray-700">Rooftop LED displays</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <span class="text-gray-700">Side panel wraps</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <span class="text-gray-700">Interior advertising screens</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <span class="text-gray-700">GPS-tracked routes</span>
+                            </li>
+                        </ul>
+                        <div class="text-center">
+                            <div class="text-3xl font-black text-blue-600 mb-2">2,500+</div>
+                            <div class="text-gray-600">Active Taxi Fleet</div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-3d bg-gradient-to-br from-green-50 to-blue-50 p-10 rounded-3xl shadow-xl scroll-reveal">
+                        <div class="flex justify-center mb-8">
+                            <svg width="200" height="140" viewBox="0 0 200 140" class="hover:scale-105 transition-transform duration-300">
+                                <!-- Uber Car Body (Modern Sedan) -->
+                                <path d="M20 90 Q20 85 25 85 L175 85 Q180 85 180 90 L180 110 Q180 115 175 115 L25 115 Q20 115 20 110 Z" fill="#2C2C54" stroke="#1A1A2E" stroke-width="2"/>
+                                <!-- Car Cabin -->
+                                <path d="M35 60 Q35 55 40 55 L160 55 Q165 55 165 60 L165 90 L35 90 Z" fill="#3C3C6E" stroke="#1A1A2E" stroke-width="2"/>
+                                <!-- Windows -->
+                                <rect x="42" y="63" width="30" height="18" rx="2" fill="#87CEEB" opacity="0.8"/>
+                                <rect x="70" y="63" width="60" height="18" rx="2" fill="#87CEEB" opacity="0.8"/>
+                                <rect x="128" y="63" width="30" height="18" rx="2" fill="#87CEEB" opacity="0.8"/>
+                                <!-- Wheels -->
+                                <circle cx="45" cy="125" r="10" fill="#1A1A1A" stroke="#333" stroke-width="2"/>
+                                <circle cx="155" cy="125" r="10" fill="#1A1A1A" stroke="#333" stroke-width="2"/>
+                                <circle cx="45" cy="125" r="5" fill="#666"/>
+                                <circle cx="155" cy="125" r="5" fill="#666"/>
+                                <!-- Uber Logo Area -->
+                                <circle cx="100" cy="72" r="8" fill="white"/>
+                                <text x="100" y="76" text-anchor="middle" fill="black" font-size="8" font-weight="bold">U</text>
+                                <!-- Rooftop Billboard -->
+                                <rect x="25" y="20" width="150" height="30" rx="6" fill="#00D4AA" stroke="#00B894" stroke-width="2"/>
+                                <text x="100" y="32" text-anchor="middle" fill="white" font-size="9" font-weight="bold">Stick2Earn</text>
+                                <text x="100" y="42" text-anchor="middle" fill="#FFD700" font-size="7">Smart Mobile Ads</text>
+                                <!-- Billboard Support -->
+                                <rect x="95" y="50" width="10" height="10" fill="#666"/>
+                                <!-- Side Panel Ad -->
+                                <rect x="25" y="95" width="70" height="15" rx="2" fill="#6366F1"/>
+                                <text x="60" y="104" text-anchor="middle" fill="white" font-size="6" font-weight="bold">Get Started Today!</text>
+                                <!-- Door Handle -->
+                                <rect x="130" y="100" width="6" height="2" rx="1" fill="#999"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">Uber & Rideshare Advertising</h3>
+                        <p class="text-gray-600 mb-8 text-center">
+                            Strategic partnerships with Uber, Lyft, and other rideshare platforms for targeted 
+                            advertising campaigns reaching specific demographics and locations.
+                        </p>
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <span class="text-gray-700">Uber partnership program</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <span class="text-gray-700">Lyft advertising network</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <span class="text-gray-700">Dynamic route optimization</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <span class="text-gray-700">Passenger demographic targeting</span>
+                            </li>
+                        </ul>
+                        <div class="text-center">
+                            <div class="text-3xl font-black text-green-600 mb-2">15,000+</div>
+                            <div class="text-gray-600">Rideshare Partners</div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-3d bg-gradient-to-br from-purple-50 to-pink-50 p-10 rounded-3xl shadow-xl scroll-reveal">
+                        <div class="flex justify-center mb-8">
+                            <svg width="200" height="140" viewBox="0 0 200 140" class="hover:scale-105 transition-transform duration-300">
+                                <!-- Commercial Van Body -->
+                                <rect x="15" y="70" width="170" height="45" rx="8" fill="#4B5563" stroke="#374151" stroke-width="2"/>
+                                <!-- Van Cabin -->
+                                <rect x="15" y="45" width="60" height="30" rx="5" fill="#6B7280" stroke="#374151" stroke-width="2"/>
+                                <!-- Windshield -->
+                                <rect x="20" y="50" width="50" height="20" rx="3" fill="#87CEEB" opacity="0.8"/>
+                                <!-- Side Windows -->
+                                <rect x="25" y="52" width="15" height="16" rx="2" fill="#87CEEB" opacity="0.8"/>
+                                <rect x="50" y="52" width="15" height="16" rx="2" fill="#87CEEB" opacity="0.8"/>
+                                <!-- Wheels -->
+                                <circle cx="40" cy="125" r="12" fill="#1F2937" stroke="#111827" stroke-width="2"/>
+                                <circle cx="160" cy="125" r="12" fill="#1F2937" stroke="#111827" stroke-width="2"/>
+                                <circle cx="40" cy="125" r="6" fill="#6B7280"/>
+                                <circle cx="160" cy="125" r="6" fill="#6B7280"/>
+                                <!-- Large Side Billboard -->
+                                <rect x="80" y="75" width="100" height="35" rx="4" fill="#8B5CF6" stroke="#7C3AED" stroke-width="2"/>
+                                <text x="130" y="88" text-anchor="middle" fill="white" font-size="10" font-weight="bold">Stick2Earn</text>
+                                <text x="130" y="100" text-anchor="middle" fill="#FFD700" font-size="8">Commercial Fleet Ads</text>
+                                <!-- Rooftop Billboard -->
+                                <rect x="20" y="20" width="160" height="20" rx="4" fill="#EC4899" stroke="#DB2777" stroke-width="2"/>
+                                <text x="100" y="32" text-anchor="middle" fill="white" font-size="8" font-weight="bold">Maximum Brand Exposure</text>
+                                <!-- Billboard Support -->
+                                <rect x="95" y="40" width="10" height="5" fill="#666"/>
+                                <!-- Front Grille -->
+                                <rect x="15" y="60" width="60" height="8" rx="2" fill="#374151"/>
+                                <!-- Headlights -->
+                                <circle cx="25" cy="64" r="3" fill="#FEF3C7"/>
+                                <circle cx="65" cy="64" r="3" fill="#FEF3C7"/>
+                                <!-- Door Handle -->
+                                <rect x="70" y="85" width="6" height="2" rx="1" fill="#9CA3AF"/>
+                                <!-- Rear Door -->
+                                <line x1="175" y1="75" x2="175" y2="110" stroke="#374151" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">Commercial Fleet Advertising</h3>
+                        <p class="text-gray-600 mb-8 text-center">
+                            Large-scale billboard advertising on delivery trucks, buses, and commercial vehicles 
+                            for maximum brand exposure across diverse routes and demographics.
+                        </p>
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <span class="text-gray-700">Delivery truck wraps</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <span class="text-gray-700">Transit bus advertising</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <span class="text-gray-700">Corporate fleet partnerships</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <span class="text-gray-700">Multi-city coverage</span>
+                            </li>
+                        </ul>
+                        <div class="text-center">
+                            <div class="text-3xl font-black text-purple-600 mb-2">8,500+</div>
+                            <div class="text-gray-600">Commercial Vehicles</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRICING PLANS -->
+        <section class="py-32 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-20">
+                    <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6 scroll-reveal">
+                        Choose Your <span class="gradient-text">Plan</span>
+                    </h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto scroll-reveal">
+                        Flexible pricing options designed to scale with your business needs
+                    </p>
+                </div>
+                
+                <div class="grid lg:grid-cols-3 gap-12 mb-20">
+                    <!-- Starter Plan -->
+                    <div class="card-3d bg-white p-10 rounded-3xl shadow-2xl scroll-reveal">
+                        <div class="text-center mb-10">
+                            <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                                <span class="text-white text-2xl">🚀</span>
+                            </div>
+                            <h3 class="text-3xl font-bold text-gray-900 mb-4">Starter</h3>
+                            <div class="text-5xl font-black text-blue-600 mb-2">$2,500</div>
+                            <div class="text-gray-600">per month</div>
+                        </div>
+                        
+                        <ul class="space-y-4 mb-10">
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <span class="text-gray-700">50 Active Vehicles</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <span class="text-gray-700">Basic Analytics Dashboard</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <span class="text-gray-700">2 Cities Coverage</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <span class="text-gray-700">Email Support</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <span class="text-gray-700">Monthly Reporting</span>
+                            </li>
+                        </ul>
+                        
+                        <button class="btn-3d w-full text-white py-4 rounded-xl font-bold text-lg">
+                            Start Free Trial
+                        </button>
+                    </div>
+
+                    <!-- Professional Plan -->
+                    <div class="card-3d bg-gradient-to-br from-blue-50 to-purple-50 p-10 rounded-3xl shadow-2xl border-4 border-blue-200 scroll-reveal">
+                        <div class="text-center mb-10">
+                            <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 py-2 rounded-full text-sm font-bold mb-6 inline-block">
+                                🏆 Most Popular
+                            </div>
+                            <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                                <span class="text-white text-2xl">⚡</span>
+                            </div>
+                            <h3 class="text-3xl font-bold text-gray-900 mb-4">Professional</h3>
+                            <div class="text-5xl font-black text-blue-600 mb-2">$7,500</div>
+                            <div class="text-gray-600">per month</div>
+                        </div>
+                        
+                        <ul class="space-y-4 mb-10">
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <span class="text-gray-700">200 Active Vehicles</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <span class="text-gray-700">Advanced AI Analytics</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <span class="text-gray-700">5 Cities Coverage</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <span class="text-gray-700">Priority Phone Support</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <span class="text-gray-700">Custom Targeting Options</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <span class="text-gray-700">Real-time Optimization</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <span class="text-gray-700">Weekly Strategy Calls</span>
+                            </li>
+                        </ul>
+                        
+                        <button class="btn-3d w-full text-white py-4 rounded-xl font-bold text-lg">
+                            Start Professional
+                        </button>
+                    </div>
+
+                    <!-- Enterprise Plan -->
+                    <div class="card-3d bg-white p-10 rounded-3xl shadow-2xl scroll-reveal">
+                        <div class="text-center mb-10">
+                            <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                                <span class="text-white text-2xl">👑</span>
+                            </div>
+                            <h3 class="text-3xl font-bold text-gray-900 mb-4">Enterprise</h3>
+                            <div class="text-5xl font-black text-purple-600 mb-2">Custom</div>
+                            <div class="text-gray-600">pricing</div>
+                        </div>
+                        
+                        <ul class="space-y-4 mb-10">
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <span class="text-gray-700">500+ Active Vehicles</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <span class="text-gray-700">Enterprise AI Platform</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <span class="text-gray-700">Global Coverage</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <span class="text-gray-700">Dedicated Account Manager</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <span class="text-gray-700">Custom API Integration</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <span class="text-gray-700">White-label Solutions</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                                    <span class="text-white text-xs">✓</span>
+                                </div>
+                                <span class="text-gray-700">24/7 Premium Support</span>
+                            </li>
+                        </ul>
+                        
+                        <button class="btn-3d w-full text-white py-4 rounded-xl font-bold text-lg">
+                            Contact Sales
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADDITIONAL SERVICES -->
+        <section class="py-32 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-20">
+                    <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6 scroll-reveal">
+                        Additional <span class="gradient-text">Services</span>
+                    </h2>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+                    <div class="card-3d bg-white p-8 rounded-2xl shadow-xl scroll-reveal">
+                        <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mb-6">
+                            <span class="text-white text-2xl">🎨</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Creative Design Studio</h3>
+                        <p class="text-gray-600 mb-6">
+                            Professional creative services including vehicle wrap design, brand compliance, 
+                            and A/B testing optimization for maximum campaign effectiveness.
+                        </p>
+                        <ul class="space-y-3 text-gray-600 mb-6">
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+                                Custom vehicle wrap design
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+                                Brand guideline compliance
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+                                Creative A/B testing
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+                                3D visualization mockups
+                            </li>
+                        </ul>
+                        <div class="text-2xl font-bold text-blue-600">Starting at $2,000</div>
+                    </div>
+                    
+                    <div class="card-3d bg-white p-8 rounded-2xl shadow-xl scroll-reveal">
+                        <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-blue-600 rounded-2xl flex items-center justify-center mb-6">
+                            <span class="text-white text-2xl">📈</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Campaign Management</h3>
+                        <p class="text-gray-600 mb-6">
+                            Full-service campaign management with dedicated specialists handling strategy, 
+                            optimization, and performance monitoring for hands-off success.
+                        </p>
+                        <ul class="space-y-3 text-gray-600 mb-6">
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+                                Strategic planning consultation
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+                                Real-time optimization
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+                                Performance monitoring
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+                                Monthly strategy reviews
+                            </li>
+                        </ul>
+                        <div class="text-2xl font-bold text-green-600">15% of ad spend</div>
+                    </div>
+                    
+                    <div class="card-3d bg-white p-8 rounded-2xl shadow-xl scroll-reveal">
+                        <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-600 rounded-2xl flex items-center justify-center mb-6">
+                            <span class="text-white text-2xl">🔧</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Custom Integration</h3>
+                        <p class="text-gray-600 mb-6">
+                            Seamless integration with your existing marketing stack through custom APIs, 
+                            webhooks, and enterprise-grade data synchronization.
+                        </p>
+                        <ul class="space-y-3 text-gray-600 mb-6">
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-purple-500 rounded-full mr-3"></span>
+                                Custom API development
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-purple-500 rounded-full mr-3"></span>
+                                CRM integration
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-purple-500 rounded-full mr-3"></span>
+                                Data warehouse sync
+                            </li>
+                            <li class="flex items-center">
+                                <span class="w-2 h-2 bg-purple-500 rounded-full mr-3"></span>
+                                Real-time webhooks
+                            </li>
+                        </ul>
+                        <div class="text-2xl font-bold text-purple-600">Custom Quote</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICE COMPARISON -->
+        <section class="py-32 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-20">
+                    <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6 scroll-reveal">
+                        Feature <span class="gradient-text">Comparison</span>
+                    </h2>
+                </div>
+                
+                <div class="card-3d bg-white rounded-3xl shadow-2xl overflow-hidden scroll-reveal">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gradient-to-r from-blue-500 to-purple-600 text-white">
+                                <tr>
+                                    <th class="px-6 py-4 text-left font-bold">Features</th>
+                                    <th class="px-6 py-4 text-center font-bold">Starter</th>
+                                    <th class="px-6 py-4 text-center font-bold">Professional</th>
+                                    <th class="px-6 py-4 text-center font-bold">Enterprise</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-semibold">Active Vehicles</td>
+                                    <td class="px-6 py-4 text-center">50</td>
+                                    <td class="px-6 py-4 text-center">200</td>
+                                    <td class="px-6 py-4 text-center">500+</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-semibold">Cities Coverage</td>
+                                    <td class="px-6 py-4 text-center">2</td>
+                                    <td class="px-6 py-4 text-center">5</td>
+                                    <td class="px-6 py-4 text-center">Global</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-semibold">AI Analytics</td>
+                                    <td class="px-6 py-4 text-center">Basic</td>
+                                    <td class="px-6 py-4 text-center">Advanced</td>
+                                    <td class="px-6 py-4 text-center">Enterprise</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-semibold">Support Level</td>
+                                    <td class="px-6 py-4 text-center">Email</td>
+                                    <td class="px-6 py-4 text-center">Phone + Email</td>
+                                    <td class="px-6 py-4 text-center">24/7 Premium</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-semibold">API Access</td>
+                                    <td class="px-6 py-4 text-center">❌</td>
+                                    <td class="px-6 py-4 text-center">Limited</td>
+                                    <td class="px-6 py-4 text-center">Full Access</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-semibold">Custom Targeting</td>
+                                    <td class="px-6 py-4 text-center">❌</td>
+                                    <td class="px-6 py-4 text-center">✅</td>
+                                    <td class="px-6 py-4 text-center">✅</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-semibold">Account Manager</td>
+                                    <td class="px-6 py-4 text-center">❌</td>
+                                    <td class="px-6 py-4 text-center">❌</td>
+                                    <td class="px-6 py-4 text-center">✅</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page">
+        <section class="hero-bg pt-20 pb-32 text-white min-h-screen flex items-center">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+                <div class="text-center">
+                    <h1 class="text-5xl md:text-7xl font-black mb-8 scroll-reveal">
+                        Contact <span class="gradient-text">Us</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl text-white/90 max-w-4xl mx-auto scroll-reveal">
+                        Ready to revolutionize your advertising strategy? Connect with our team of experts and start your journey today
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-32 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-16">
+                    <div class="scroll-reveal">
+                        <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-12">
+                            Get in <span class="gradient-text">Touch</span>
+                        </h2>
+                        
+                        <div class="space-y-8">
+                            <div class="card-3d flex items-start p-6 bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl">
+                                <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mr-6 flex-shrink-0">
+                                    <span class="text-white text-2xl">🏢</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-gray-900 text-xl mb-2">Global Headquarters</h3>
+                                    <p class="text-gray-600 mb-2">123 Innovation Plaza, Suite 2000</p>
+                                    <p class="text-gray-600 mb-2">New York, NY 10001, USA</p>
+                                    <p class="text-gray-600">Open 24/7 for global support</p>
+                                </div>
+                            </div>
+                            
+                            <div class="card-3d flex items-start p-6 bg-gradient-to-r from-green-50 to-blue-50 rounded-2xl">
+                                <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-blue-600 rounded-2xl flex items-center justify-center mr-6 flex-shrink-0">
+                                    <span class="text-white text-2xl">📞</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-gray-900 text-xl mb-2">Phone Support</h3>
+                                    <p class="text-gray-600 mb-2">Sales: +1 (555) 123-EARN (3276)</p>
+                                    <p class="text-gray-600 mb-2">Support: +1 (555) 123-HELP (4357)</p>
+                                    <p class="text-gray-600">Enterprise: +1 (555) 123-CORP (2677)</p>
+                                </div>
+                            </div>
+                            
+                            <div class="card-3d flex items-start p-6 bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl">
+                                <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-600 rounded-2xl flex items-center justify-center mr-6 flex-shrink-0">
+                                    <span class="text-white text-2xl">✉️</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-gray-900 text-xl mb-2">Email Contacts</h3>
+                                    <p class="text-gray-600 mb-2">Sales: sales@stick2earn.com</p>
+                                    <p class="text-gray-600 mb-2">Support: support@stick2earn.com</p>
+                                    <p class="text-gray-600">Partnerships: partners@stick2earn.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="card-3d flex items-start p-6 bg-gradient-to-r from-orange-50 to-red-50 rounded-2xl">
+                                <div class="w-16 h-16 bg-gradient-to-r from-orange-500 to-red-600 rounded-2xl flex items-center justify-center mr-6 flex-shrink-0">
+                                    <span class="text-white text-2xl">🌍</span>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-gray-900 text-xl mb-2">Regional Offices</h3>
+                                    <p class="text-gray-600 mb-2">London • Tokyo • Sydney</p>
+                                    <p class="text-gray-600 mb-2">Toronto • São Paulo • Dubai</p>
+                                    <p class="text-gray-600">Local support in 15+ languages</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-12 card-3d bg-gradient-to-r from-gray-50 to-blue-50 p-8 rounded-2xl">
+                            <h3 class="font-bold text-gray-900 text-xl mb-6">Business Hours</h3>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-3">Sales Team</h4>
+                                    <div class="space-y-2 text-gray-600">
+                                        <div class="flex justify-between">
+                                            <span>Monday - Friday</span>
+                                            <span>8:00 AM - 8:00 PM EST</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span>Saturday</span>
+                                            <span>10:00 AM - 6:00 PM EST</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span>Sunday</span>
+                                            <span>12:00 PM - 5:00 PM EST</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-3">Technical Support</h4>
+                                    <div class="space-y-2 text-gray-600">
+                                        <div class="flex justify-between">
+                                            <span>24/7 Support</span>
+                                            <span>Always Available</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span>Live Chat</span>
+                                            <span>6:00 AM - 12:00 AM EST</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span>Emergency Line</span>
+                                            <span>24/7 Enterprise Only</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="scroll-reveal">
+                        <div class="form-3d card-3d bg-gradient-to-br from-white to-gray-50 p-10 rounded-3xl shadow-2xl">
+                            <h3 class="text-3xl font-bold text-gray-900 mb-8">Request Consultation</h3>
+                            <p class="text-gray-600 mb-8">
+                                Fill out this form and our expert team will contact you within 2 hours during business hours 
+                                to discuss your advertising goals and create a custom strategy.
+                            </p>
+                            
+                            <form class="space-y-6">
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-bold text-gray-700 mb-3">First Name *</label>
+                                        <input type="text" class="input-3d w-full px-4 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-300" placeholder="John">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-bold text-gray-700 mb-3">Last Name *</label>
+                                        <input type="text" class="input-3d w-full px-4 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-300" placeholder="Smith">
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-bold text-gray-700 mb-3">Company Name *</label>
+                                    <input type="text" class="input-3d w-full px-4 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-300" placeholder="Your Company Inc.">
+                                </div>
+                                
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-bold text-gray-700 mb-3">Email Address *</label>
+                                        <input type="email" class="input-3d w-full px-4 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-300" placeholder="john@company.com">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-bold text-gray-700 mb-3">Phone Number *</label>
+                                        <input type="tel" class="input-3d w-full px-4 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-300" placeholder="+1 (555) 123-4567">
+                                    </div>
+                                </div>
+                                
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-bold text-gray-700 mb-3">Service Interest *</label>
+                                        <select class="input-3d w-full px-4 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-300">
+                                            <option>Select a service</option>
+                                            <option>Starter Plan ($2,500/month)</option>
+                                            <option>Professional Plan ($7,500/month)</option>
+                                            <option>Enterprise Plan (Custom)</option>
+                                            <option>Creative Design Services</option>
+                                            <option>Campaign Management</option>
+                                            <option>Custom Integration</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-bold text-gray-700 mb-3">Monthly Budget</label>
+                                        <select class="input-3d w-full px-4 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-300">
+                                            <option>Select budget range</option>
+                                            <option>$2,500 - $5,000</option>
+                                            <option>$5,000 - $10,000</option>
+                                            <option>$10,000 - $25,000</option>
+                                            <option>$25,000 - $50,000</option>
+                                            <option>$50,000+</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-bold text-gray-700 mb-3">Project Details *</label>
+                                    <textarea rows="5" class="input-3d w-full px-4 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-300" placeholder="Tell us about your advertising goals, target audience, preferred cities, campaign timeline, and any specific requirements..."></textarea>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <input type="checkbox" class="mt-1 mr-3" id="terms">
+                                    <label for="terms" class="text-sm text-gray-600">
+                                        I agree to receive communications from Stick2Earn and understand that I can unsubscribe at any time. 
+                                        I have read and agree to the <a href="#" class="text-blue-600 hover:underline">Privacy Policy</a> and 
+                                        <a href="#" class="text-blue-600 hover:underline">Terms of Service</a>.
+                                    </label>
+                                </div>
+                                
+                                <button type="button" onclick="showDemoMessage()" class="btn-3d w-full text-white py-4 rounded-xl font-bold text-lg">
+                                    🚀 Request Free Consultation
+                                </button>
+                                
+                                <div class="text-center text-sm text-gray-500">
+                                    Response time: Within 2 hours during business hours
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ SECTION -->
+        <section class="py-32 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-20">
+                    <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6 scroll-reveal">
+                        Frequently Asked <span class="gradient-text">Questions</span>
+                    </h2>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="card-3d bg-white p-8 rounded-2xl shadow-xl scroll-reveal">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">How quickly can I launch my first campaign?</h3>
+                        <p class="text-gray-600">
+                            Most campaigns can be launched within 24-48 hours after creative approval. Our streamlined 
+                            onboarding process and dedicated setup team ensure rapid deployment without compromising quality.
+                        </p>
+                    </div>
+                    
+                    <div class="card-3d bg-white p-8 rounded-2xl shadow-xl scroll-reveal">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">What cities do you currently serve?</h3>
+                        <p class="text-gray-600">
+                            We operate in 63+ major cities across North America, Europe, Asia-Pacific, and other regions. 
+                            Our network is constantly expanding based on client demand and market opportunities.
+                        </p>
+                    </div>
+                    
+                    <div class="card-3d bg-white p-8 rounded-2xl shadow-xl scroll-reveal">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">How do you measure campaign effectiveness?</h3>
+                        <p class="text-gray-600">
+                            We provide comprehensive analytics including impressions, reach, frequency, geographic heat maps, 
+                            demographic breakdowns, and conversion tracking through our advanced AI-powered platform.
+                        </p>
+                    </div>
+                    
+                    <div class="card-3d bg-white p-8 rounded-2xl shadow-xl scroll-reveal">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">Can I customize my targeting parameters?</h3>
+                        <p class="text-gray-600">
+                            Yes! Our Professional and Enterprise plans offer advanced targeting options including demographics, 
+                            time of day, specific routes, events, weather conditions, and custom audience segments.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-5 gap-12">
+                <div class="md:col-span-2">
+                    <div class="text-3xl font-black gradient-text mb-6">Stick2Earn</div>
+                    <p class="text-gray-400 mb-8 text-lg leading-relaxed">
+                        Revolutionizing mobile advertising through AI-powered targeting, real-time analytics, 
+                        and global reach. Transform your marketing strategy today.
+                    </p>
+                    <div class="flex space-x-4">
+                        <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center hover:bg-blue-500 transition-colors cursor-pointer">
+                            <span class="text-white">📘</span>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-400 rounded-xl flex items-center justify-center hover:bg-blue-300 transition-colors cursor-pointer">
+                            <span class="text-white">🐦</span>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-700 rounded-xl flex items-center justify-center hover:bg-blue-600 transition-colors cursor-pointer">
+                            <span class="text-white">💼</span>
+                        </div>
+                        <div class="w-12 h-12 bg-red-600 rounded-xl flex items-center justify-center hover:bg-red-500 transition-colors cursor-pointer">
+                            <span class="text-white">📺</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-xl mb-6">Services</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Mobile Advertising</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">AI Analytics</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Campaign Management</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Creative Design</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Custom Integration</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-xl mb-6">Company</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors" onclick="showPage('about')">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Press Kit</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Investors</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-xl mb-6">Support</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors" onclick="showPage('contact')">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">API Documentation</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-16 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <div class="text-gray-400 mb-4 md:mb-0">
+                    © 2024 Stick2Earn Inc. All rights reserved. | Revolutionizing Mobile Advertising Worldwide
+                </div>
+                <div class="flex space-x-6 text-gray-400">
+                    <a href="#" class="hover:text-white transition-colors">Security</a>
+                    <a href="#" class="hover:text-white transition-colors">Compliance</a>
+                    <a href="#" class="hover:text-white transition-colors">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // CRAZY LOADING ANIMATION
+        function createParticles() {
+            const container = document.querySelector('.loading-particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 4 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // INSANE PAGE TRANSITIONS
+        function showPage(pageId) {
+            // Hide all pages with animation
+            document.querySelectorAll('.page').forEach(page => {
+                page.style.transform = 'translateY(50px) rotateX(10deg)';
+                page.style.opacity = '0';
+                setTimeout(() => {
+                    page.classList.remove('active');
+                }, 300);
+            });
+            
+            // Show selected page with animation
+            setTimeout(() => {
+                document.getElementById(pageId).classList.add('active');
+                setTimeout(() => {
+                    document.getElementById(pageId).style.transform = 'translateY(0) rotateX(0deg)';
+                    document.getElementById(pageId).style.opacity = '1';
+                }, 50);
+            }, 400);
+            
+            // Update navigation
+            document.querySelectorAll('.nav-link-3d').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.nav-link-3d').forEach(link => {
+                if (link.textContent.toLowerCase() === pageId || 
+                    (pageId === 'home' && link.textContent.toLowerCase() === 'home')) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Scroll to top with smooth animation
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Re-trigger scroll animations
+            setTimeout(() => {
+                const newPageElements = document.querySelectorAll(`#${pageId} .scroll-reveal`);
+                newPageElements.forEach((el, index) => {
+                    el.classList.remove('visible');
+                    setTimeout(() => el.classList.add('visible'), index * 100);
+                });
+            }, 500);
+        }
+
+        // MIND-BLOWING SCROLL ANIMATIONS
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // ROI CALCULATOR FUNCTIONS
+        function calculateROI() {
+            const budget = parseFloat(document.getElementById('budget').value) || 10000;
+            const cities = parseFloat(document.getElementById('cities').value) || 3;
+            const duration = parseFloat(document.getElementById('duration').value) || 6;
+            const industryMultiplier = parseFloat(document.getElementById('industry').value) || 1.5;
+            
+            // Calculate metrics based on inputs
+            const baseImpressions = budget * 240; // 240 impressions per dollar
+            const cityMultiplier = Math.min(cities * 0.3 + 0.7, 2.5); // Diminishing returns
+            const durationBonus = Math.min(duration * 0.05 + 0.9, 1.4); // Long-term bonus
+            
+            const monthlyImpressions = Math.round(baseImpressions * cityMultiplier * durationBonus);
+            const uniqueReach = Math.round(monthlyImpressions * 0.35); // 35% unique reach
+            const roi = Math.round((monthlyImpressions * industryMultiplier * 0.0001) * 100); // ROI calculation
+            
+            // Update display with animations
+            animateNumber('impressions', formatNumber(monthlyImpressions));
+            animateNumber('reach', formatNumber(uniqueReach));
+            animateNumber('roiNumber', roi + '%');
+            
+            // Show result with animation
+            const result = document.getElementById('roiResult');
+            result.classList.add('visible');
+        }
+        
+        function updateDurationLabel() {
+            const duration = document.getElementById('duration').value;
+            document.getElementById('durationLabel').textContent = duration + ' Month' + (duration > 1 ? 's' : '');
+        }
+        
+        function formatNumber(num) {
+            if (num >= 1000000) {
+                return (num / 1000000).toFixed(1) + 'M';
+            } else if (num >= 1000) {
+                return (num / 1000).toFixed(0) + 'K';
+            }
+            return num.toString();
+        }
+        
+        function animateNumber(elementId, targetValue) {
+            const element = document.getElementById(elementId);
+            element.style.transform = 'scale(1.2)';
+            element.style.transition = 'transform 0.3s ease';
+            
+            setTimeout(() => {
+                element.textContent = targetValue;
+                element.style.transform = 'scale(1)';
+            }, 150);
+        }
+        
+        // Demo message function
+        function showDemoMessage() {
+            // Create custom modal instead of alert
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="card-3d bg-white p-8 rounded-2xl max-w-md mx-4 text-center">
+                    <div class="text-4xl mb-4">🚀</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Thank You!</h3>
+                    <p class="text-gray-600 mb-6">
+                        Your consultation request has been received! In a real implementation, 
+                        our expert team would contact you within 2 hours to discuss your 
+                        advertising goals and create a custom strategy.
+                    </p>
+                    <button onclick="this.parentElement.parentElement.remove()" 
+                            class="btn-3d text-white px-6 py-3 rounded-lg font-semibold">
+                        Awesome!
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // ANIMATED COUNTER FUNCTION
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-target'));
+            const duration = 2000;
+            const step = target / (duration / 16);
+            let current = 0;
+            
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                
+                // Format numbers
+                if (target >= 1000000) {
+                    element.textContent = (current / 1000000).toFixed(1) + 'M';
+                } else if (target >= 1000) {
+                    element.textContent = (current / 1000).toFixed(0) + 'K+';
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 16);
+        }
+        
+        // SCROLL PROGRESS INDICATOR
+        function updateScrollProgress() {
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            document.getElementById('scrollProgress').style.width = scrollPercent + '%';
+        }
+        
+        // CUSTOM CURSOR
+        function initCustomCursor() {
+            const cursor = document.getElementById('customCursor');
+            
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX - 10 + 'px';
+                cursor.style.top = e.clientY - 10 + 'px';
+            });
+            
+            // Add hover effects
+            document.querySelectorAll('a, button, .interactive-card').forEach(el => {
+                el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+                el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+            });
+        }
+        
+        // STAGGERED ANIMATIONS
+        function initStaggeredAnimations() {
+            const staggerObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        
+                        // Animate counters when they come into view
+                        const counter = entry.target.querySelector('.counter');
+                        if (counter && !counter.classList.contains('animated')) {
+                            counter.classList.add('animated');
+                            animateCounter(counter);
+                        }
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            document.querySelectorAll('.stagger-item').forEach(el => {
+                staggerObserver.observe(el);
+            });
+        }
+        
+        // NAVIGATION SCROLL EFFECT
+        function initNavigationEffects() {
+            const nav = document.querySelector('.nav-3d');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 100) {
+                    nav.classList.add('scrolled');
+                } else {
+                    nav.classList.remove('scrolled');
+                }
+                updateScrollProgress();
+            });
+        }
+        
+        // PARALLAX SCROLLING EFFECTS
+        function initParallaxEffects() {
+            const parallaxElements = document.querySelectorAll('.parallax-layer');
+            
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const rate = scrolled * -0.5;
+                
+                parallaxElements.forEach(element => {
+                    if (element.classList.contains('parallax-bg')) {
+                        element.style.transform = `translateY(${rate * 0.3}px)`;
+                    } else if (element.classList.contains('parallax-mid')) {
+                        element.style.transform = `translateY(${rate * 0.6}px)`;
+                    }
+                });
+            });
+        }
+        
+        // ADVANCED SCROLL ANIMATIONS
+        function initAdvancedScrollAnimations() {
+            const progressBars = document.querySelectorAll('.progress-fill');
+            const chartBars = document.querySelectorAll('.chart-bar');
+            
+            const animationObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Animate progress bars
+                        if (entry.target.classList.contains('progress-fill')) {
+                            const width = entry.target.style.width;
+                            entry.target.style.width = '0%';
+                            setTimeout(() => {
+                                entry.target.style.width = width;
+                            }, 200);
+                        }
+                        
+                        // Animate chart bars
+                        if (entry.target.classList.contains('chart-bar')) {
+                            entry.target.style.transform = 'scaleY(0)';
+                            setTimeout(() => {
+                                entry.target.style.transform = 'scaleY(1)';
+                            }, 300);
+                        }
+                    }
+                });
+            }, { threshold: 0.3 });
+            
+            progressBars.forEach(bar => animationObserver.observe(bar));
+            chartBars.forEach(bar => animationObserver.observe(bar));
+        }
+        
+        // HEAT MAP ANIMATION
+        function initHeatMapAnimation() {
+            const heatPoints = document.querySelectorAll('.heat-point');
+            
+            setInterval(() => {
+                heatPoints.forEach((point, index) => {
+                    setTimeout(() => {
+                        point.style.transform = 'scale(1.8)';
+                        point.style.opacity = '1';
+                        
+                        setTimeout(() => {
+                            point.style.transform = 'scale(1)';
+                            point.style.opacity = '0.7';
+                        }, 800);
+                    }, index * 200);
+                });
+            }, 5000);
+        }
+        
+        // INITIALIZATION
+        document.addEventListener('DOMContentLoaded', () => {
+            // Create loading particles
+            createParticles();
+            
+            // Initialize all interactive features
+            initCustomCursor();
+            initStaggeredAnimations();
+            initNavigationEffects();
+            initParallaxEffects();
+            initAdvancedScrollAnimations();
+            initHeatMapAnimation();
+            
+            // Initialize ROI calculator
+            calculateROI();
+            
+            // Hide loading screen after animation
+            setTimeout(() => {
+                document.getElementById('loadingScreen').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loadingScreen').style.display = 'none';
+                }, 1000);
+            }, 2500);
+            
+            // Initialize scroll animations
+            document.querySelectorAll('.scroll-reveal').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Trigger initial animations
+            setTimeout(() => {
+                document.querySelectorAll('.scroll-reveal').forEach((el, index) => {
+                    if (el.getBoundingClientRect().top < window.innerHeight) {
+                        setTimeout(() => el.classList.add('visible'), index * 100);
+                    }
+                });
+            }, 3000);
+            
+            // Add button interactions
+            document.querySelectorAll('button').forEach(button => {
+                if (!button.onclick && (button.textContent.includes('Get Started') || button.textContent.includes('Start'))) {
+                    button.addEventListener('click', () => {
+                        showDemoMessage();
+                    });
+                } else if (!button.onclick && button.textContent.includes('Contact Sales')) {
+                    button.addEventListener('click', () => {
+                        showPage('contact');
+                    });
+                }
+            });
+        });
+
+        // CRAZY MOUSE EFFECTS
+        document.addEventListener('mousemove', (e) => {
+            const cursor = document.querySelector('.cursor');
+            if (!cursor) {
+                const newCursor = document.createElement('div');
+                newCursor.className = 'cursor fixed w-4 h-4 bg-blue-500 rounded-full pointer-events-none z-50 mix-blend-difference';
+                document.body.appendChild(newCursor);
+            }
+            
+            const cursorElement = document.querySelector('.cursor');
+            cursorElement.style.left = e.clientX - 8 + 'px';
+            cursorElement.style.top = e.clientY - 8 + 'px';
+        });
+
+        // MOBILE MENU TOGGLE
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                // Add mobile menu functionality if needed
+            });
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97fdaceb34f4d4bc',t:'MTc1Nzk5NzUxOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
+
+
